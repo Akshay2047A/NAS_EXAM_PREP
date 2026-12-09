@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NAS Exam Kit</title>
+<meta name="claude:search" content="A one-day revision kit for a Network Analysis and Synthesis (B.E. ECE, third semester) exam, built from fourteen previous papers. It opens with a grid of which question types appeared in each paper, then gives a study timetable and unit-by-unit theory, formulas, and fully worked solutions with circuit diagrams. Similar to a solved question bank or exam crib sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* VOICE everyday study: the solved question bank a senior hands you the night before
+   IDEA a printed exam-prep handbook: schematics in prussian ink, every final answer boxed in red pen
+   PICTURE a grid of 14 papers x question types, red rings where a question came back word for word
+   COLOUR white paper, ink #10131a, prussian #0b4f8a for structure, carmine #c1121f for answers; night #0f1217
+   TYPE Literata 700 for titles, Literata 400 for text, KaTeX for the maths
+   LAYOUT title left with three figures right, the grid full width beneath; one reading column per unit, phones stack */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e7e9ee);--soft:light-dark(#4a5160,#a9b0bd);--blue:light-dark(#0b4f8a,#7fb2e8);--red:light-dark(#c1121f,#ff7a7a);--rule:light-dark(#d9dde4,#2a303a);--tint:light-dark(#eef4fa,#16202b);--redtint:light-dark(#fdf0f1,#2a1618);--cell:light-dark(#f1f3f6,#1a1f27)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Literata,Georgia,"Times New Roman",serif;overflow-x:clip}
+h1,h2,h3,h4{font-weight:700;line-height:1.12;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4vw,46px)}
+h2{font-size:clamp(26px,3vw,36px);color:var(--blue)}
+h3{font-size:22px;margin:40px 0 10px}
+h4{font-size:19px;margin:0 0 4px}
+p{margin:0 0 12px}
+a{color:var(--blue)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1120px;margin:0 auto}
+.col{max-width:860px}
+.top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px 48px;align-items:end}
+.lede{font-size:18px;color:var(--soft);max-width:62ch;margin-top:14px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-top:4px solid var(--ink);padding-top:12px}
+.figs b{display:block;font-size:clamp(32px,4vw,46px);line-height:1;color:var(--blue)}
+.figs b.r{color:var(--red)}
+.figs span{font-size:14px;line-height:1.35;color:var(--soft);display:block;margin-top:6px}
+.heatwrap{margin-top:28px;border:1px solid var(--rule);border-radius:10px;padding:16px 20px 12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 40px}
+.reps h3{font-size:19px;margin:6px 0 10px;color:var(--red)}
+.reps ol{margin:0;padding-left:1.6em;font-size:15px;line-height:1.35}
+.reps li{margin-bottom:9px}
+.reps li::marker{color:var(--red);font-weight:700}
+.reps a{color:var(--ink);text-decoration-color:var(--rule)}
+.reps span{display:block;font-size:13px;color:var(--soft)}
+.wide{min-width:560px}
+.heat{border-collapse:separate;border-spacing:3px;font-size:14px}
+.heat th{font-weight:600;font-size:13px;color:var(--soft);text-align:center;padding:0 0 2px;white-space:nowrap}
+.heat th.yr{border-bottom:2px solid var(--rule);padding-bottom:3px}
+.heat th.m{color:var(--blue)}
+.heat td.lb{padding:0 10px 0 0;white-space:nowrap;text-align:right}
+.heat td.u{font-weight:700;color:var(--blue);text-align:left;padding-top:10px;font-size:14px}
+.heat td.c{width:24px;height:22px;background:var(--cell);border-radius:4px}
+.heat td.c.on{background:var(--blue)}
+.heat td.c.rep{background:var(--blue);box-shadow:0 0 0 2.5px var(--bg),0 0 0 4.5px var(--red)}
+.heat td.n{padding-left:10px;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+.legend{width:0;min-width:100%;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--soft);margin-top:10px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;background:var(--blue)}
+.legend i.e{background:var(--cell)}
+.legend i.r{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--red)}
+nav.units{position:relative;z-index:5;background:var(--bg);border-block:1px solid var(--rule)}
+nav.units .scroll{display:flex;gap:4px;padding:6px max(5vw,16px)}
+nav.units a{flex:none;text-decoration:none;color:var(--ink);font-size:15px;padding:10px 12px;border-radius:6px;min-height:44px;display:flex;align-items:center}
+nav.units a:hover,nav.units a:focus-visible{background:var(--tint);outline:none}
+@media(min-width:900px){nav.units{position:sticky;top:0}}
+.uhead{background:var(--tint);border-top:3px solid var(--blue)}
+.uhead p{max-width:70ch;margin-top:12px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:var(--soft);margin-top:12px}
+.meta b{color:var(--ink);font-weight:600}
+.q{border-top:1px solid var(--rule);padding:26px 0 8px}
+.qn{color:var(--blue);margin-right:6px}
+.src{font-size:14px;color:var(--soft);margin:0 0 12px}
+.rep{color:var(--red);font-weight:600;white-space:nowrap}
+.ans{border:1.6px solid var(--red);border-radius:8px;padding:10px 14px;margin:14px 0 10px;background:var(--redtint)}
+.ans::before{content:"Answer";display:block;font-size:13px;font-weight:700;color:var(--red);margin-bottom:2px}
+.box{border:1px solid var(--rule);border-radius:8px;padding:12px 16px;margin:12px 0;background:var(--cell)}
+.note{font-size:15px;color:var(--soft)}
+ol,ul{padding-left:1.3em;margin:0 0 12px}
+li{margin-bottom:4px}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0 16px}
+table.t th,table.t td{border-bottom:1px solid var(--rule);padding:7px 8px;text-align:left;vertical-align:top}
+table.t th{font-weight:600;color:var(--soft);font-size:14px}
+table.t td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll,pre{overflow-x:auto;position:relative}
+.katex{font-size:1.06em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0;margin:10px 0;position:relative}
+figure.sch{margin:14px 0 18px}
+figure.sch svg{display:block;max-width:none;color:var(--ink)}
+figure.sch figcaption{font-size:14px;color:var(--soft);margin-top:4px}
+svg .w{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+svg .w.p{stroke-width:2.6}
+svg .w.g{stroke:var(--blue);stroke-width:2}
+svg .ah{fill:var(--blue)}
+svg .nd{fill:var(--ink)}
+svg .d{fill:currentColor}
+svg .t{fill:var(--bg);stroke:currentColor;stroke-width:1.7}
+svg text{font:13.5px Literata,Georgia,serif;fill:var(--blue);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.plan{list-style:none;padding:0;margin:8px 0 0}
+.plan li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--rule);margin:0}
+.plan time{font-size:22px;font-weight:700;color:var(--blue);line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}
+.plan li.sl time{color:var(--soft)}
+.plan b{font-weight:600}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 36px}
+.sheet{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px}
+.sheet section{border:1px solid var(--rule);border-radius:10px;padding:14px 16px}
+.sheet h4{color:var(--blue);margin-bottom:8px}
+.sheet p{font-size:15px;margin-bottom:6px}
+.short dt{font-weight:600;margin-top:14px}
+.short dd{margin:4px 0 0}
+footer{color:var(--soft);font-size:14px}
+@media(max-width:1020px){.heatwrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}table.t{font-size:13px}table.t th,table.t td{padding:6px 4px}.heat{font-size:13px;border-spacing:2px}.heat td.c{width:15px;height:18px}.heat th{font-size:11.5px}.plan li{grid-template-columns:5.4em minmax(0,1fr);gap:10px}.heat td.lb{white-space:normal;min-width:8.5em;line-height:1.2}.heat th .yl{display:none}.heat td.c.rep{box-shadow:0 0 0 1.5px var(--bg),0 0 0 3px var(--red)}.plan time{font-size:18px}.figs b{font-size:30px}}
+@media print{nav.units{display:none}figure.sch,.ans,table,.box,.sheet section{break-inside:avoid}h3,h4{break-after:avoid}.band{padding-block:20px}}
+@media(prefers-reduced-motion:no-preference){.heat td.c.rep{animation:ring 1.2s ease-out 1}@keyframes ring{from{box-shadow:0 0 0 2.5px var(--bg),0 0 0 12px transparent}}}
+</style>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+ <div class="top">
+  <div>
+   <h1>Network Analysis &amp; Synthesis: the questions that keep coming back, solved</h1>
+   <p class="lede">Built from all 14 of your papers (2022–2026). The same handful of question types fills every paper, and 15 questions came back word for word; the newest class test reused last year’s main paper almost line for line. Study in the order below and you can answer Q1 plus four of the six long questions.</p>
+  </div>
+  <div class="figs">
+   <div><b>14</b><span>papers read: 4 main/supply exams, 10 class tests</span></div>
+   <div><b class="r">15</b><span>questions repeated word for word</span></div>
+   <div><b>4 of 6</b><span>long questions you need, after the compulsory Q1</span></div>
+  </div>
+ </div>
+ <div class="heatwrap">
+  <div>
+   <div class="scroll"><table class="heat" id="heat" aria-label="Question types by paper"></table></div>
+   <div class="legend"><span><i></i>Asked in that paper</span><span><i class="r"></i>Same question asked earlier, word for word</span><span><i class="e"></i>Not asked</span><span>M = main exam, S = supplementary; class tests (I, II) each cover half the syllabus</span></div>
+  </div>
+  <div class="reps">
+   <h3>The 15 that came back word for word</h3>
+   <ol>
+    <li><a href="#v3">Cauer II of (2s²+8s+6)/(s²+8s+12)</a><span>CT-II 25-26 · Main 25-26 · CT-II 26-27</span></li>
+    <li><a href="#v6">Realise Z(s) = 2s/(s²+3)</a><span>CT-II 22-23 · CT-II 23-24 · Main 24-25</span></li>
+    <li><a href="#v1">Hurwitz test of s⁴+7s³+6s²+20s+8</a><span>Main 25-26 · CT-II 26-27</span></li>
+    <li><a href="#v2">Foster I of (s+1)(s+3)/[s(s+2)(s+4)]</a><span>Main 25-26 · CT-II 26-27</span></li>
+    <li><a href="#synthesis">Properties of LC driving-point functions</a><span>CT-II 25-26 · CT-II 26-27</span></li>
+    <li><a href="#twoport">Symmetry &amp; reciprocity of h-parameters</a><span>CT-I 22-23 · CT-I 24-25 · Main 25-26</span></li>
+    <li><a href="#twoport">Brune’s test for interconnection</a><span>Main 22-23 · CT-I 24-25 · CT-I 25-26</span></li>
+    <li><a href="#iv1">T attenuator, 60 dB, 450 Ω</a><span>Main 25-26 · CT-II 26-27</span></li>
+    <li><a href="#iv9">m-derived HPF π, 500 Ω, 5 kHz, f∞ 4.5 kHz</a><span>Main 25-26 · CT-II 26-27</span></li>
+    <li><a href="#iii1">Series RLC: 10 Ω, 0.01 H, 100 µF</a><span>CT-II 25-26 · CT-II 26-27</span></li>
+    <li><a href="#iii2">100 sin(500t+θ) on 50 Ω + 200 mH</a><span>Main 25-26 · CT-II 26-27</span></li>
+    <li><a href="#transients">Define Q-factor and power factor</a><span>Main 25-26 · CT-II 26-27</span></li>
+    <li><a href="#i1">Graph matrices of the a-b-c-d graph</a><span>Main 22-23 · Main 24-25</span></li>
+    <li><a href="#topology">Define tree and its properties</a><span>CT-I 23-24 · CT-I 24-25 · Main 24-25</span></li>
+    <li><a href="#topology">State maximum power transfer theorem</a><span>Main 22-23 · Supp 23-24 · CT-I 24-25 · CT-I 25-26</span></li>
+   </ol>
+  </div>
+ </div>
+</div></header>
+
+<nav class="units" aria-label="Sections"><div class="scroll">
+ <a href="#plan">Game plan</a><a href="#synthesis">1 · Synthesis</a><a href="#twoport">2 · Two-port</a><a href="#filters">3 · Filters &amp; attenuators</a><a href="#transients">4 · Transients &amp; resonance</a><a href="#topology">5 · Topology &amp; theorems</a><a href="#formulas">Formula sheet</a><a href="#exam">In the hall</a>
+</div></nav>
+
+<section class="band" id="plan"><div class="wrap">
+ <h2>Game plan for the next 24 hours</h2>
+ <div class="two" style="margin-top:18px">
+  <div>
+   <h3 style="margin-top:0">How the paper works</h3>
+   <p>The last two main papers (Code 4305, 4312) follow one pattern: <b>3 hours, 60 marks</b>. Q1 is compulsory: six 2-mark questions, at least one from every unit. Then you answer <b>any four of Q2–Q7</b>, 12 marks each (usually 6 + 6).</p>
+   <table class="t"><thead><tr><th>Question</th><th>Unit</th><th>Typical content</th></tr></thead><tbody>
+    <tr><td>Q2</td><td>I</td><td>Nodal/mesh numerical + graph matrices or a theorem</td></tr>
+    <tr><td>Q3</td><td>II</td><td>Find Z/Y/h/g/ABCD of a network, or derive a conversion</td></tr>
+    <tr><td>Q4</td><td>III</td><td>A transient (DC or sine) + a resonance problem</td></tr>
+    <tr><td>Q5</td><td>IV</td><td>Constant-k filter design + an attenuator</td></tr>
+    <tr><td>Q6</td><td>V</td><td>Foster form + Cauer form</td></tr>
+    <tr><td>Q7</td><td>mixed</td><td>Usually a two-port part plus one part from another unit</td></tr>
+   </tbody></table>
+   <p>So you can skip a unit you are weak in. The order on this page puts the most mechanical, most repeated units first: Synthesis (Q6), Two-port (Q3), Filters (Q5), Transients &amp; resonance (Q4). Topology &amp; theorems (Q2) comes last, but read its short answers because Q1 always has one.</p>
+   <p class="note">The 2022-23 main paper was out of 70 and the June 2024 supplementary was “answer all”, so read the instructions on the day; the content is the same.</p>
+  </div>
+  <div>
+   <h3 style="margin-top:0">Timetable</h3>
+   <ol class="plan">
+    <li><time>0:00</time><div><b>Skim this page top to bottom (20 min).</b> Look at the grid and the formula sheet so you know the shape of what’s coming.</div></li>
+    <li><time>0:20</time><div><b>Synthesis, 2½ h.</b> Learn the Hurwitz test and the four forms, then do V1–V6 on paper without looking.</div></li>
+    <li><time>3:00</time><div><b>Two-port, 2½ h.</b> Definitions, the conditions table, T/π equivalents, then II-1 to II-5.</div></li>
+    <li><time>5:30</time><div><b>Eat, walk, 45 min.</b></div></li>
+    <li><time>6:15</time><div><b>Filters &amp; attenuators, 2½ h.</b> Memorise the design formulas; redo IV-1, IV-5, IV-8, IV-9.</div></li>
+    <li><time>8:45</time><div><b>Transients &amp; resonance, 2 h.</b> Initial conditions, series RLC, the sine-switching problem.</div></li>
+    <li><time>10:45</time><div><b>Topology &amp; theorems, 1½ h.</b> One full graph-matrix example, theorem statements, one nodal problem.</div></li>
+    <li><time>12:15</time><div><b>Short answers, 45 min.</b> Read every “Short answers” list aloud; write ten from memory.</div></li>
+    <li class="sl"><time>13:00</time><div><b>Sleep at least 6 hours.</b> Memory consolidates during sleep; an all-nighter costs more marks than it earns.</div></li>
+    <li><time>Morning</time><div><b>1 hour:</b> formula sheet, then redo V3, IV-9 and III-2 from memory. Last 20 minutes: formula sheet only.</div></li>
+   </ol>
+  </div>
+ </div>
+</div></section>
+
+<!-- ===================== UNIT V ===================== -->
+<section id="synthesis">
+<div class="band uhead"><div class="wrap">
+ <h2>1 · Network synthesis (Unit V): start here</h2>
+ <p>Every CT-II and every main paper has a Hurwitz test and at least one Foster or Cauer realisation. It is pure procedure with no figure to misread, which makes it the safest 12 marks in the paper. Q6 is this unit; Q1 always has one 2-marker from it.</p>
+ <div class="meta"><span><b>Repeats:</b> Cauer-II of (2s²+8s+6)/(s²+8s+12) three times; 2s/(s²+3) three times; Foster-I of (s+1)(s+3)/[s(s+2)(s+4)] twice; the same Hurwitz polynomial twice</span></div>
+</div></div>
+<div class="band"><div class="wrap"><div class="col">
+
+<h3 style="margin-top:0">Short answers (Q1 material)</h3>
+<dl class="short">
+ <dt>Hurwitz polynomial: definition and test</dt>
+ <dd>P(s) is Hurwitz if all its roots have negative real parts (simple roots on the jω-axis allowed). Necessary: all coefficients real and positive, no missing powers between the highest and lowest (unless P is purely even or purely odd). Test: split P = m(s) + n(s) into even and odd parts, expand m/n (higher degree on top) as a continued fraction; P is Hurwitz if all quotients are positive and their number equals the degree. The Routh array test is equivalent: no sign change in the first column.</dd>
+ <dt>Positive real function (PRF)</dt>
+ <dd>F(s) is positive real if (i) F(s) is real when s is real, and (ii) Re F(s) ≥ 0 whenever Re s ≥ 0. Testing conditions: coefficients of numerator and denominator real and positive; both polynomials Hurwitz; poles on the jω-axis simple with real positive residues; Re F(jω) ≥ 0 for all ω; degrees of numerator and denominator differ by at most 1 (same for the lowest powers). If F is PR so is 1/F. Every driving-point impedance of a passive RLC network is PR.</dd>
+ <dt>Properties of an LC driving-point function</dt>
+ <dd>(1) Ratio of an even to an odd polynomial (or odd to even). (2) Poles and zeros are simple, lie on the jω-axis, and alternate. (3) Highest powers of numerator and denominator differ by exactly 1; so do the lowest. (4) There is always a pole or a zero at s = 0 and at s = ∞. (5) Residues at the poles are real and positive. (6) dX/dω &gt; 0: reactance always rises with frequency (Foster’s reactance theorem).</dd>
+ <dt>RC impedance (same as RL admittance)</dt>
+ <dd>Poles and zeros simple, on the negative real axis, alternating. The critical frequency nearest the origin is a <b>pole</b> (possibly at s = 0); the farthest is a zero (possibly at ∞). Z(0) &gt; Z(∞). Residues of Z at its poles are real and positive.</dd>
+ <dt>RL impedance (same as RC admittance)</dt>
+ <dd>Poles and zeros simple, on the negative real axis, alternating. The critical frequency nearest the origin is a <b>zero</b> (possibly at s = 0); the farthest is a pole (possibly at ∞). Z(∞) &gt; Z(0). Residues of Z(s) are real and negative, so expand Z(s)/s, whose residues are positive.</dd>
+ <dt>Restrictions on poles and zeros of driving-point functions</dt>
+ <dd>Coefficients of P(s) and Q(s) real and positive; poles and zeros in the left half-plane or on the jω-axis; jω-axis poles and zeros simple; degrees of P and Q differ by at most one; lowest powers differ by at most one; no missing terms between highest and lowest power unless all even or all odd.</dd>
+ <dt>Foster’s reactance theorem</dt>
+ <dd>The driving-point reactance of a lossless one-port is an odd function of ω whose slope dX/dω is always positive, so its poles and zeros alternate on the jω-axis. Any such function can be written \(Z(s)=K\dfrac{(s^2+\omega_1^2)(s^2+\omega_3^2)\cdots}{s(s^2+\omega_2^2)\cdots}\) with \(0\lt\omega_1\lt\omega_2\lt\omega_3\cdots\)</dd>
+</dl>
+
+<h3>The method in one table</h3>
+<p>First identify the type. Only s² terms: <b>LC</b>. Otherwise look at the critical frequency nearest the origin: pole → <b>RC impedance</b>, zero → <b>RL impedance</b>.</p>
+<div class="scroll"><table class="t"><thead><tr><th>Form</th><th>What you expand</th><th>Each term becomes</th></tr></thead><tbody>
+ <tr><td><b>Foster I</b><br>series chain</td><td>Z(s) by partial fractions<br>(RL: expand Z(s)/s, then multiply back by s)</td><td>LC: \(k_\infty s\) → series L; \(k_0/s\) → series C = 1/k₀; \(\frac{2ks}{s^2+\omega^2}\) → parallel LC with C = 1/2k, L = 2k/ω².<br>RC: \(k_0/s\) → C = 1/k₀; constant → R; \(\frac{k}{s+\sigma}\) → R‖C with C = 1/k, R = k/σ.<br>RL: constant → R; \(k_\infty s\) → L; \(\frac{ks}{s+\sigma}\) → R‖L with R = k, L = k/σ.</td></tr>
+ <tr><td><b>Foster II</b><br>parallel branches</td><td>Y(s) by partial fractions<br>(RC: expand Y(s)/s, then multiply back by s)</td><td>LC: \(k_\infty s\) → shunt C; \(k_0/s\) → shunt L = 1/k₀; \(\frac{2ks}{s^2+\omega^2}\) → series-LC branch, L = 1/2k, C = 2k/ω².<br>RC: constant → shunt R = 1/k; \(k_\infty s\) → shunt C; \(\frac{ks}{s+\sigma}\) → series R–C branch, R = 1/k, C = k/σ.<br>RL: \(k_0/s\) → shunt L = 1/k₀; constant → shunt R; \(\frac{k}{s+\sigma}\) → series R–L branch, L = 1/k, R = σ/k.</td></tr>
+ <tr><td><b>Cauer I</b><br>ladder</td><td>continued fraction, <b>descending</b> powers (removes poles at ∞ first)</td><td>LC: series L, shunt C. RC: series R, shunt C. RL: series L, shunt R.</td></tr>
+ <tr><td><b>Cauer II</b><br>ladder</td><td>continued fraction, <b>ascending</b> powers (removes poles at 0 first)</td><td>LC: series C, shunt L. RC: series C, shunt R. RL: series R, shunt L.</td></tr>
+</tbody></table></div>
+<p>In a ladder, quotients alternate: odd-numbered ones are series impedances, even-numbered ones are shunt admittances. If Z(0) = 0 (or Z(∞) = 0) for the form you want, the first element is a shunt one: start by expanding Y = 1/Z. Always finish by checking the network at s → 0 and s → ∞ against Z(0) and Z(∞).</p>
+
+<h3>Solved questions</h3>
+
+<article class="q" id="v1">
+ <h4><span class="qn">V1</span>Hurwitz test: P(s) = s⁴ + 7s³ + 6s² + 20s + 8</h4>
+ <p class="src">Main 2025-26 Q1e · CT-II 2026-27 Q1d · with +21s in CT-II 2025-26 Q1d <span class="rep">asked 3×</span></p>
+ <p>All coefficients are positive and no power is missing, so the necessary condition holds. Routh array:</p>
+ \[\begin{array}{c|ccc} s^4 & 1 & 6 & 8\\ s^3 & 7 & 20 & \\ s^2 & \frac{7\cdot6-1\cdot20}{7}=\frac{22}{7} & 8 & \\ s^1 & \frac{\frac{22}{7}\cdot20-7\cdot8}{22/7}=\frac{24}{11} & & \\ s^0 & 8 & & \end{array}\]
+ <p>Continued-fraction version (the “synthesis” way): \(\dfrac{m(s)}{n(s)}=\dfrac{s^4+6s^2+8}{7s^3+20s}\) gives quotients \(\tfrac{s}{7},\ \tfrac{49s}{22},\ \tfrac{121s}{84},\ \tfrac{3s}{11}\): all positive, four of them for a degree-4 polynomial.</p>
+ <div class="ans">First column 1, 7, 22/7, 24/11, 8 has no sign change, so P(s) is Hurwitz.</div>
+ <p>Other polynomials from your papers, first column only:</p>
+ <div class="scroll"><table class="t"><thead><tr><th>Polynomial</th><th>Paper</th><th>Routh first column</th><th>Result</th></tr></thead><tbody>
+  <tr><td>s⁴+7s³+6s²+21s+8</td><td>CT-II 25-26</td><td>1, 7, 3, 7/3, 8</td><td>Hurwitz</td></tr>
+  <tr><td>s⁴+s³+4s²+2s+3</td><td>CT-II 22-23</td><td>1, 1, 2, 1/2, 3</td><td>Hurwitz</td></tr>
+  <tr><td>s⁴+2s³+2s²+6s+10</td><td>CT-II 22-23</td><td>1, 2, −1, 26, 10</td><td>Not Hurwitz (2 sign changes)</td></tr>
+  <tr><td>s⁴+3s³+2s²+4s+10</td><td>CT-II 23-24</td><td>1, 3, 2/3, −41, 10</td><td>Not Hurwitz</td></tr>
+  <tr><td>s⁵+3s⁴+2s³+s²+3s+5</td><td>CT-II 24-25</td><td>1, 3, 5/3, −7/5, 51/7, 5</td><td>Not Hurwitz</td></tr>
+  <tr><td>s³+2s²+3s+7</td><td>Main 22-23</td><td>1, 2, −1/2, 7</td><td>Not Hurwitz</td></tr>
+ </tbody></table></div>
+</article>
+
+<article class="q" id="v2">
+ <h4><span class="qn">V2</span>Foster I of Z(s) = (s+1)(s+3) / [s(s+2)(s+4)]</h4>
+ <p class="src">Main 2025-26 Q6a · CT-II 2026-27 Q4a <span class="rep">asked 2×</span></p>
+ <ol>
+  <li>Type: poles 0, −2, −4; zeros −1, −3; they alternate on the negative real axis and a pole is nearest the origin, so this is an <b>RC impedance</b>.</li>
+  <li>Partial fractions: \(Z(s)=\dfrac{k_0}{s}+\dfrac{k_1}{s+2}+\dfrac{k_2}{s+4}\)
+   \[k_0=\left.sZ\right|_{s=0}=\frac{1\cdot3}{2\cdot4}=\frac38,\quad k_1=\left.(s+2)Z\right|_{s=-2}=\frac{(-1)(1)}{(-2)(2)}=\frac14,\quad k_2=\left.(s+4)Z\right|_{s=-4}=\frac{(-3)(-1)}{(-4)(-2)}=\frac38\]</li>
+  <li>\(\tfrac{3/8}{s}\) is a capacitor 8/3 F. Each \(\tfrac{k}{s+\sigma}\) is R‖C with C = 1/k, R = k/σ: C₁ = 4 F, R₁ = (1/4)/2 = 1/8 Ω; C₂ = 8/3 F, R₂ = (3/8)/4 = 3/32 Ω.</li>
+ </ol>
+ <figure class="sch"><div class="scroll"><svg viewBox="0 0 420 188" width="420" height="188" role="img" aria-label="Foster I: series chain. Z(s) = (3/8)/s + (1/4)/(s+2) + (3/8)/(s+4)"><path d="M14.0 46.0L44.0 46.0" class="w"/><path d="M44.0 46.0L60.0 46.0" class="w"/><g transform="translate(60.0,46.0)"><path d="M0 0H28.0M36.0 0H64" class="w"/><path d="M28.0 -11V11M36.0 -11V11" class="w p"/></g><path d="M124.0 46.0L140.0 46.0" class="w"/><text x="92.0" y="30.0" text-anchor="middle">C0 = 8/3 F</text><path d="M140.0 46.0L154.0 46.0" class="w"/><path d="M246.0 46.0L260.0 46.0" class="w"/><path d="M154.0 29.0L154.0 63.0" class="w"/><path d="M246.0 29.0L246.0 63.0" class="w"/><path d="M154.0 29.0L168.0 29.0" class="w"/><g transform="translate(168.0,29.0)"><path d="M0 0H14.0L17.0 -6L23.0 6L29.0 -6L35.0 6L41.0 -6L47.0 6L50.0 0H64" class="w"/></g><path d="M232.0 29.0L246.0 29.0" class="w"/><path d="M154.0 63.0L168.0 63.0" class="w"/><g transform="translate(168.0,63.0)"><path d="M0 0H28.0M36.0 0H64" class="w"/><path d="M28.0 -11V11M36.0 -11V11" class="w p"/></g><path d="M232.0 63.0L246.0 63.0" class="w"/><text x="200.0" y="13.0" text-anchor="middle">R1 = 1/8 Ω</text><text x="200.0" y="89.0" text-anchor="middle">C1 = 4 F</text><circle cx="154" cy="46" r="2.6" class="d"/><circle cx="246" cy="46" r="2.6" class="d"/><path d="M260.0 46.0L274.0 46.0" class="w"/><path d="M366.0 46.0L380.0 46.0" class="w"/><path d="M274.0 29.0L274.0 63.0" class="w"/><path d="M366.0 29.0L366.0 63.0" class="w"/><path d="M274.0 29.0L288.0 29.0" class="w"/><g transform="translate(288.0,29.0)"><path d="M0 0H14.0L17.0 -6L23.0 6L29.0 -6L35.0 6L41.0 -6L47.0 6L50.0 0H64" class="w"/></g><path d="M352.0 29.0L366.0 29.0" class="w"/><path d="M274.0 63.0L288.0 63.0" class="w"/><g transform="translate(288.0,63.0)"><path d="M0 0H28.0M36.0 0H64" class="w"/><path d="M28.0 -11V11M36.0 -11V11" class="w p"/></g><path d="M352.0 63.0L366.0 63.0" class="w"/><text x="320.0" y="13.0" text-anchor="middle">R2 = 3/32 Ω</text><text x="320.0" y="89.0" text-anchor="middle">C2 = 8/3 F</text><circle cx="274" cy="46" r="2.6" class="d"/><circle cx="366" cy="46" r="2.6" class="d"/><path d="M380.0 46.0L380.0 166.0" class="w"/><path d="M14.0 166.0L380.0 166.0" class="w"/><circle cx="14" cy="46" r="4.5" class="t"/><circle cx="14" cy="166" r="4.5" class="t"/><text x="10.0" y="111.0" text-anchor="start">Z(s)</text></svg></div><figcaption>Foster I: series chain. Z(s) = (3/8)/s + (1/4)/(s+2) + (3/8)/(s+4)</figcaption></figure>
+ <div class="ans">C₀ = 8/3 F in series with (R₁ = 1/8 Ω ‖ C₁ = 4 F) in series with (R₂ = 3/32 Ω ‖ C₂ = 8/3 F).</div>
+</article>
+
+<article class="q" id="v3">
+ <h4><span class="qn">V3</span>Cauer II of the RL impedance Z(s) = (2s² + 8s + 6) / (s² + 8s + 12)</h4>
+ <p class="src">CT-II 2025-26 Q4b · Main 2025-26 Q6b · CT-II 2026-27 Q4b; same function in CT-II 2023-24 Q4b <span class="rep">asked 4×</span></p>
+ <p>Factorised: Z = 2(s+1)(s+3)/[(s+2)(s+6)]. Zero nearest the origin, so RL; Z(0) = 1/2, Z(∞) = 2. For Cauer II write both polynomials in <b>ascending</b> powers and keep dividing the lowest terms:</p>
+ <div class="scroll"><table class="t wide"><thead><tr><th>Step</th><th>Divide</th><th>Quotient</th><th>Element</th><th>Remainder</th></tr></thead><tbody>
+  <tr><td>1</td><td>\(\dfrac{6+8s+2s^2}{12+8s+s^2}\)</td><td>\(\dfrac12\)</td><td>series R₁ = 1/2 Ω</td><td>\(4s+\frac32s^2\)</td></tr>
+  <tr><td>2</td><td>\(\dfrac{12+8s+s^2}{4s+\frac32s^2}\)</td><td>\(\dfrac{3}{s}\)</td><td>shunt L₁ = 1/3 H</td><td>\(\dfrac72s+s^2\)</td></tr>
+  <tr><td>3</td><td>\(\dfrac{4s+\frac32s^2}{\frac72s+s^2}\)</td><td>\(\dfrac87\)</td><td>series R₂ = 8/7 Ω</td><td>\(\dfrac{5}{14}s^2\)</td></tr>
+  <tr><td>4</td><td>\(\dfrac{\frac72s+s^2}{\frac5{14}s^2}\)</td><td>\(\dfrac{49}{5s}\)</td><td>shunt L₂ = 5/49 H</td><td>\(s^2\)</td></tr>
+  <tr><td>5</td><td>\(\dfrac{\frac5{14}s^2}{s^2}\)</td><td>\(\dfrac5{14}\)</td><td>series R₃ = 5/14 Ω</td><td>0</td></tr>
+ </tbody></table></div>
+ \[Z(s)=\frac12+\cfrac{1}{\dfrac3s+\cfrac{1}{\dfrac87+\cfrac{1}{\dfrac{49}{5s}+\cfrac{1}{\frac5{14}}}}}\]
+ <figure class="sch"><div class="scroll"><svg viewBox="0 0 628 188" width="628" height="188" role="img" aria-label="Cauer II ladder: series R, shunt L"><path d="M14.0 46.0L44.0 46.0" class="w"/><path d="M44.0 46.0L60.0 46.0" class="w"/><g transform="translate(60.0,46.0)"><path d="M0 0H14.0L17.0 -6L23.0 6L29.0 -6L35.0 6L41.0 -6L47.0 6L50.0 0H64" class="w"/></g><path d="M124.0 46.0L140.0 46.0" class="w"/><text x="92.0" y="30.0" text-anchor="middle">R1 = 1/2 Ω</text><path d="M140.0 46.0L268.0 46.0" class="w"/><path d="M174.0 46.0L174.0 74.0" class="w"/><g transform="translate(174.0,74.0) rotate(90)"><path d="M0 0H14.0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0H64" class="w"/></g><path d="M174.0 138.0L174.0 166.0" class="w"/><text x="192.0" y="111.0" text-anchor="start">L1 = 1/3 H</text><circle cx="174" cy="46" r="2.6" class="d"/><circle cx="174" cy="166" r="2.6" class="d"/><path d="M268.0 46.0L284.0 46.0" class="w"/><g transform="translate(284.0,46.0)"><path d="M0 0H14.0L17.0 -6L23.0 6L29.0 -6L35.0 6L41.0 -6L47.0 6L50.0 0H64" class="w"/></g><path d="M348.0 46.0L364.0 46.0" class="w"/><text x="316.0" y="30.0" text-anchor="middle">R2 = 8/7 Ω</text><path d="M364.0 46.0L492.0 46.0" class="w"/><path d="M398.0 46.0L398.0 74.0" class="w"/><g transform="translate(398.0,74.0) rotate(90)"><path d="M0 0H14.0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0H64" class="w"/></g><path d="M398.0 138.0L398.0 166.0" class="w"/><text x="416.0" y="111.0" text-anchor="start">L2 = 5/49 H</text><circle cx="398" cy="46" r="2.6" class="d"/><circle cx="398" cy="166" r="2.6" class="d"/><path d="M492.0 46.0L508.0 46.0" class="w"/><g transform="translate(508.0,46.0)"><path d="M0 0H14.0L17.0 -6L23.0 6L29.0 -6L35.0 6L41.0 -6L47.0 6L50.0 0H64" class="w"/></g><path d="M572.0 46.0L588.0 46.0" class="w"/><text x="540.0" y="30.0" text-anchor="middle">R3 = 5/14 Ω</text><path d="M588.0 46.0L588.0 166.0" class="w"/><path d="M14.0 166.0L588.0 166.0" class="w"/><circle cx="14" cy="46" r="4.5" class="t"/><circle cx="14" cy="166" r="4.5" class="t"/><text x="10.0" y="111.0" text-anchor="start">Z(s)</text></svg></div><figcaption>Cauer II ladder: series R, shunt L</figcaption></figure>
+ <p>Check: at s → 0 the inductors short, Z = 1/2 ✓. At s → ∞ they open, Z = 1/2 + 8/7 + 5/14 = 2 ✓.</p>
+ <div class="ans">R₁ = 1/2 Ω (series), L₁ = 1/3 H (shunt), R₂ = 8/7 Ω (series), L₂ = 5/49 H (shunt), R₃ = 5/14 Ω (series).</div>
+ <p class="note">CT-II 2023-24 also asked <b>Foster I</b> of this function: \(\frac{Z}{s}=\frac{1/2}{s}+\frac{1/4}{s+2}+\frac{5/4}{s+6}\), so \(Z=\frac12+\frac{(1/4)s}{s+2}+\frac{(5/4)s}{s+6}\): series R = 1/2 Ω, then (R = 1/4 Ω ‖ L = 1/8 H), then (R = 5/4 Ω ‖ L = 5/24 H).</p>
+</article>
+
+<article class="q" id="v4">
+ <h4><span class="qn">V4</span>Foster I and II of the LC function Z(s) = 3(s²+1)(s²+16) / [s(s²+9)]</h4>
+ <p class="src">Main 2024-25 Q6a</p>
+ <p>Poles at 0, ±j3, ∞; zeros at ±j1, ±j4. They alternate on the jω-axis, so LC.</p>
+ <p><b>Foster I.</b> \(Z=k_\infty s+\dfrac{k_0}{s}+\dfrac{2k_1 s}{s^2+9}\) with
+ \[k_\infty=3,\qquad k_0=\left.sZ\right|_{s=0}=\frac{3\cdot1\cdot16}{9}=\frac{16}{3},\qquad 2k_1=\left.\frac{(s^2+9)Z}{s}\right|_{s^2=-9}=\frac{3(-8)(7)}{-9}=\frac{56}{3}\]
+ Series L = 3 H; series C = 1/k₀ = 3/16 F; tank with C = 1/(2k₁) = 3/56 F and L = 2k₁/ω² = 56/27 H.</p>
+ <figure class="sch"><div class="scroll"><svg viewBox="0 0 396 188" width="396" height="188" role="img" aria-label="Foster I: Z = 3s + (16/3)/s + (56/3)s/(s²+9)"><path d="M14.0 46.0L44.0 46.0" class="w"/><path d="M44.0 46.0L60.0 46.0" class="w"/><g transform="translate(60.0,46.0)"><path d="M0 0H14.0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0H64" class="w"/></g><path d="M124.0 46.0L140.0 46.0" class="w"/><text x="92.0" y="30.0" text-anchor="middle">3 H</text><path d="M140.0 46.0L156.0 46.0" class="w"/><g transform="translate(156.0,46.0)"><path d="M0 0H28.0M36.0 0H64" class="w"/><path d="M28.0 -11V11M36.0 -11V11" class="w p"/></g><path d="M220.0 46.0L236.0 46.0" class="w"/><text x="188.0" y="30.0" text-anchor="middle">3/16 F</text><path d="M236.0 46.0L250.0 46.0" class="w"/><path d="M342.0 46.0L356.0 46.0" class="w"/><path d="M250.0 29.0L250.0 63.0" class="w"/><path d="M342.0 29.0L342.0 63.0" class="w"/><path d="M250.0 29.0L264.0 29.0" class="w"/><g transform="translate(264.0,29.0)"><path d="M0 0H14.0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0H64" class="w"/></g><path d="M328.0 29.0L342.0 29.0" class="w"/><path d="M250.0 63.0L264.0 63.0" class="w"/><g transform="translate(264.0,63.0)"><path d="M0 0H28.0M36.0 0H64" class="w"/><path d="M28.0 -11V11M36.0 -11V11" class="w p"/></g><path d="M328.0 63.0L342.0 63.0" class="w"/><text x="296.0" y="13.0" text-anchor="middle">56/27 H</text><text x="296.0" y="89.0" text-anchor="middle">3/56 F</text><circle cx="250" cy="46" r="2.6" class="d"/><circle cx="342" cy="46" r="2.6" class="d"/><path d="M356.0 46.0L356.0 166.0" class="w"/><path d="M14.0 166.0L356.0 166.0" class="w"/><circle cx="14" cy="46" r="4.5" class="t"/><circle cx="14" cy="166" r="4.5" class="t"/><text x="10.0" y="111.0" text-anchor="start">Z(s)</text></svg></div><figcaption>Foster I: Z = 3s + (16/3)/s + (56/3)s/(s²+9)</figcaption></figure>
+ <p><b>Foster II.</b> \(Y=\dfrac{s(s^2+9)}{3(s^2+1)(s^2+16)}=\dfrac{2K_1s}{s^2+1}+\dfrac{2K_2s}{s^2+16}\) with
+ \[2K_1=\left.\frac{(s^2+1)Y}{s}\right|_{s^2=-1}=\frac{8}{3\cdot15}=\frac{8}{45},\qquad 2K_2=\left.\frac{(s^2+16)Y}{s}\right|_{s^2=-16}=\frac{-7}{3(-15)}=\frac{7}{45}\]
+ Each term is a series-LC branch with L = 1/2K and C = 2K/ω².</p>
+ <figure class="sch"><div class="scroll"><svg viewBox="0 0 340 188" width="340" height="188" role="img" aria-label="Foster II: two series-LC branches in parallel"><path d="M14.0 46.0L44.0 46.0" class="w"/><path d="M44.0 46.0L172.0 46.0" class="w"/><path d="M78.0 46.0L78.0 42.0" class="w"/><g transform="translate(78.0,42.0) rotate(90)"><path d="M0 0H14.0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0H64" class="w"/></g><g transform="translate(78.0,106.0) rotate(90)"><path d="M0 0H28.0M36.0 0H64" class="w"/><path d="M28.0 -11V11M36.0 -11V11" class="w p"/></g><path d="M78.0 170.0L78.0 166.0" class="w"/><text x="96.0" y="79.0" text-anchor="start">45/8 H</text><text x="96.0" y="143.0" text-anchor="start">8/45 F</text><circle cx="78" cy="46" r="2.6" class="d"/><circle cx="78" cy="166" r="2.6" class="d"/><path d="M172.0 46.0L300.0 46.0" class="w"/><path d="M206.0 46.0L206.0 42.0" class="w"/><g transform="translate(206.0,42.0) rotate(90)"><path d="M0 0H14.0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0H64" class="w"/></g><g transform="translate(206.0,106.0) rotate(90)"><path d="M0 0H28.0M36.0 0H64" class="w"/><path d="M28.0 -11V11M36.0 -11V11" class="w p"/></g><path d="M206.0 170.0L206.0 166.0" class="w"/><text x="224.0" y="79.0" text-anchor="start">45/7 H</text><text x="224.0" y="143.0" text-anchor="start">7/720 F</text><circle cx="206" cy="46" r="2.6" class="d"/><circle cx="206" cy="166" r="2.6" class="d"/><path d="M14.0 166.0L300.0 166.0" class="w"/><circle cx="14" cy="46" r="4.5" class="t"/><circle cx="14" cy="166" r="4.5" class="t"/><text x="10.0" y="111.0" text-anchor="start">Z(s)</text></svg></div><figcaption>Foster II: two series-LC branches in parallel</figcaption></figure>
+ <div class="ans">Foster I: 3 H, 3/16 F and (56/27 H ‖ 3/56 F) in series. Foster II: branches (45/8 H + 8/45 F) and (45/7 H + 7/720 F) in parallel.</div>
+ <p class="note">If Cauer forms are asked for this function: Cauer I quotients 3s, s/24, 24s/7, 7s/48 give series 3 H, shunt 1/24 F, series 24/7 H, shunt 7/48 F.</p>
+</article>
+
+<article class="q" id="v5">
+ <h4><span class="qn">V5</span>Cauer I and II of the RL function Z(s) = s(s+2)(s+5) / [(s+1)(s+4)]</h4>
+ <p class="src">Main 2024-25 Q6b</p>
+ <p>Z = (s³ + 7s² + 10s)/(s² + 5s + 4). Zeros 0, −2, −5 and poles −1, −4, ∞ alternate with a zero first: RL.</p>
+ <p><b>Cauer I</b> (descending powers):</p>
+ <div class="scroll"><table class="t wide"><thead><tr><th>Step</th><th>Quotient</th><th>Element</th><th>Remainder</th></tr></thead><tbody>
+  <tr><td>1: (s³+7s²+10s) ÷ (s²+5s+4)</td><td>s</td><td>series L = 1 H</td><td>2s²+6s</td></tr>
+  <tr><td>2: (s²+5s+4) ÷ (2s²+6s)</td><td>1/2</td><td>shunt G = 1/2, R = 2 Ω</td><td>2s+4</td></tr>
+  <tr><td>3: (2s²+6s) ÷ (2s+4)</td><td>s</td><td>series L = 1 H</td><td>2s</td></tr>
+  <tr><td>4: (2s+4) ÷ 2s</td><td>1</td><td>shunt R = 1 Ω</td><td>4</td></tr>
+  <tr><td>5: 2s ÷ 4</td><td>s/2</td><td>series L = 1/2 H</td><td>0</td></tr>
+ </tbody></table></div>
+ <figure class="sch"><div class="scroll"><svg viewBox="0 0 628 188" width="628" height="188" role="img" aria-label="Cauer I: series L, shunt R"><path d="M14.0 46.0L44.0 46.0" class="w"/><path d="M44.0 46.0L60.0 46.0" class="w"/><g transform="translate(60.0,46.0)"><path d="M0 0H14.0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0H64" class="w"/></g><path d="M124.0 46.0L140.0 46.0" class="w"/><text x="92.0" y="30.0" text-anchor="middle">1 H</text><path d="M140.0 46.0L268.0 46.0" class="w"/><path d="M174.0 46.0L174.0 74.0" class="w"/><g transform="translate(174.0,74.0) rotate(90)"><path d="M0 0H14.0L17.0 -6L23.0 6L29.0 -6L35.0 6L41.0 -6L47.0 6L50.0 0H64" class="w"/></g><path d="M174.0 138.0L174.0 166.0" class="w"/><text x="192.0" y="111.0" text-anchor="start">2 Ω</text><circle cx="174" cy="46" r="2.6" class="d"/><circle cx="174" cy="166" r="2.6" class="d"/><path d="M268.0 46.0L284.0 46.0" class="w"/><g transform="translate(284.0,46.0)"><path d="M0 0H14.0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0H64" class="w"/></g><path d="M348.0 46.0L364.0 46.0" class="w"/><text x="316.0" y="30.0" text-anchor="middle">1 H</text><path d="M364.0 46.0L492.0 46.0" class="w"/><path d="M398.0 46.0L398.0 74.0" class="w"/><g transform="translate(398.0,74.0) rotate(90)"><path d="M0 0H14.0L17.0 -6L23.0 6L29.0 -6L35.0 6L41.0 -6L47.0 6L50.0 0H64" class="w"/></g><path d="M398.0 138.0L398.0 166.0" class="w"/><text x="416.0" y="111.0" text-anchor="start">1 Ω</text><circle cx="398" cy="46" r="2.6" class="d"/><circle cx="398" cy="166" r="2.6" class="d"/><path d="M492.0 46.0L508.0 46.0" class="w"/><g transform="translate(508.0,46.0)"><path d="M0 0H14.0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0H64" class="w"/></g><path d="M572.0 46.0L588.0 46.0" class="w"/><text x="540.0" y="30.0" text-anchor="middle">1/2 H</text><path d="M588.0 46.0L588.0 166.0" class="w"/><path d="M14.0 166.0L588.0 166.0" class="w"/><circle cx="14" cy="46" r="4.5" class="t"/><circle cx="14" cy="166" r="4.5" class="t"/><text x="10.0" y="111.0" text-anchor="start">Z(s)</text></svg></div><figcaption>Cauer I: series L, shunt R</figcaption></figure>
+ <p><b>Cauer II</b> (ascending powers). Z(0) = 0, so start with Y = (4 + 5s + s²)/(10s + 7s² + s³):</p>
+ <div class="scroll"><table class="t wide"><thead><tr><th>Step</th><th>Quotient</th><th>Element</th><th>Remainder</th></tr></thead><tbody>
+  <tr><td>1: (4+5s+s²) ÷ (10s+7s²+s³)</td><td>2/(5s)</td><td>shunt L = 5/2 H</td><td>(11/5)s + (3/5)s²</td></tr>
+  <tr><td>2: (10s+7s²+s³) ÷ ((11/5)s+(3/5)s²)</td><td>50/11</td><td>series R = 50/11 Ω</td><td>(47/11)s² + s³</td></tr>
+  <tr><td>3: ((11/5)s+(3/5)s²) ÷ ((47/11)s²+s³)</td><td>121/(235s)</td><td>shunt L = 235/121 H</td><td>(4/47)s²</td></tr>
+  <tr><td>4: ((47/11)s²+s³) ÷ (4/47)s²</td><td>2209/44</td><td>series R = 2209/44 Ω</td><td>s³</td></tr>
+  <tr><td>5: (4/47)s² ÷ s³</td><td>4/(47s)</td><td>shunt L = 47/4 H</td><td>0</td></tr>
+ </tbody></table></div>
+ <figure class="sch"><div class="scroll"><svg viewBox="0 0 660 188" width="660" height="188" role="img" aria-label="Cauer II: shunt L first because Z(0) = 0"><path d="M14.0 46.0L44.0 46.0" class="w"/><path d="M44.0 46.0L172.0 46.0" class="w"/><path d="M78.0 46.0L78.0 74.0" class="w"/><g transform="translate(78.0,74.0) rotate(90)"><path d="M0 0H14.0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0H64" class="w"/></g><path d="M78.0 138.0L78.0 166.0" class="w"/><text x="96.0" y="111.0" text-anchor="start">5/2 H</text><circle cx="78" cy="46" r="2.6" class="d"/><circle cx="78" cy="166" r="2.6" class="d"/><path d="M172.0 46.0L188.0 46.0" class="w"/><g transform="translate(188.0,46.0)"><path d="M0 0H14.0L17.0 -6L23.0 6L29.0 -6L35.0 6L41.0 -6L47.0 6L50.0 0H64" class="w"/></g><path d="M252.0 46.0L268.0 46.0" class="w"/><text x="220.0" y="30.0" text-anchor="middle">50/11 Ω</text><path d="M268.0 46.0L396.0 46.0" class="w"/><path d="M302.0 46.0L302.0 74.0" class="w"/><g transform="translate(302.0,74.0) rotate(90)"><path d="M0 0H14.0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0H64" class="w"/></g><path d="M302.0 138.0L302.0 166.0" class="w"/><text x="320.0" y="111.0" text-anchor="start">235/121 H</text><circle cx="302" cy="46" r="2.6" class="d"/><circle cx="302" cy="166" r="2.6" class="d"/><path d="M396.0 46.0L412.0 46.0" class="w"/><g transform="translate(412.0,46.0)"><path d="M0 0H14.0L17.0 -6L23.0 6L29.0 -6L35.0 6L41.0 -6L47.0 6L50.0 0H64" class="w"/></g><path d="M476.0 46.0L492.0 46.0" class="w"/><text x="444.0" y="30.0" text-anchor="middle">2209/44 Ω</text><path d="M492.0 46.0L620.0 46.0" class="w"/><path d="M526.0 46.0L526.0 74.0" class="w"/><g transform="translate(526.0,74.0) rotate(90)"><path d="M0 0H14.0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0H64" class="w"/></g><path d="M526.0 138.0L526.0 166.0" class="w"/><text x="544.0" y="111.0" text-anchor="start">47/4 H</text><circle cx="526" cy="46" r="2.6" class="d"/><circle cx="526" cy="166" r="2.6" class="d"/><path d="M14.0 166.0L620.0 166.0" class="w"/><circle cx="14" cy="46" r="4.5" class="t"/><circle cx="14" cy="166" r="4.5" class="t"/><text x="10.0" y="111.0" text-anchor="start">Z(s)</text></svg></div><figcaption>Cauer II: shunt L first because Z(0) = 0</figcaption></figure>
+ <div class="ans">Cauer I: 1 H, 2 Ω (shunt), 1 H, 1 Ω (shunt), 1/2 H. Cauer II: 5/2 H (shunt), 50/11 Ω, 235/121 H (shunt), 2209/44 Ω, 47/4 H (shunt).</div>
+ <p class="note">Ugly Cauer II numbers are normal. Show every division line; the method earns most of the marks.</p>
+</article>
+
+<article class="q" id="v6">
+ <h4><span class="qn">V6</span>Realise Z(s) = 2s / (s² + 3)</h4>
+ <p class="src">CT-II 2022-23 Q1b · CT-II 2023-24 Q1e · Main 2024-25 Q1e; 3s/(s²+2) in CT-II 2024-25 <span class="rep">asked 4×</span></p>
+ <p>\(Y(s)=\dfrac{s^2+3}{2s}=\dfrac{s}{2}+\dfrac{3}{2s}\): a capacitor of 1/2 F in parallel with an inductor whose admittance is 1/(Ls), so L = 2/3 H.</p>
+ <figure class="sch"><div class="scroll"><svg viewBox="0 0 340 188" width="340" height="188" role="img" aria-label="Parallel LC: Z = 2s/(s²+3)"><path d="M14.0 46.0L44.0 46.0" class="w"/><path d="M44.0 46.0L172.0 46.0" class="w"/><path d="M78.0 46.0L78.0 74.0" class="w"/><g transform="translate(78.0,74.0) rotate(90)"><path d="M0 0H28.0M36.0 0H64" class="w"/><path d="M28.0 -11V11M36.0 -11V11" class="w p"/></g><path d="M78.0 138.0L78.0 166.0" class="w"/><text x="96.0" y="111.0" text-anchor="start">C = 1/2 F</text><circle cx="78" cy="46" r="2.6" class="d"/><circle cx="78" cy="166" r="2.6" class="d"/><path d="M172.0 46.0L300.0 46.0" class="w"/><path d="M206.0 46.0L206.0 74.0" class="w"/><g transform="translate(206.0,74.0) rotate(90)"><path d="M0 0H14.0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0H64" class="w"/></g><path d="M206.0 138.0L206.0 166.0" class="w"/><text x="224.0" y="111.0" text-anchor="start">L = 2/3 H</text><circle cx="206" cy="46" r="2.6" class="d"/><circle cx="206" cy="166" r="2.6" class="d"/><path d="M14.0 166.0L300.0 166.0" class="w"/><circle cx="14" cy="46" r="4.5" class="t"/><circle cx="14" cy="166" r="4.5" class="t"/><text x="10.0" y="111.0" text-anchor="start">Z(s)</text></svg></div><figcaption>Parallel LC: Z = 2s/(s²+3)</figcaption></figure>
+ <div class="ans">Parallel LC tank: C = 1/2 F ‖ L = 2/3 H. In general Z = Ks/(s² + ω₀²) gives C = 1/K, L = K/ω₀²; so 3s/(s²+2) gives C = 1/3 F, L = 3/2 H.</div>
+</article>
+
+<article class="q" id="v7">
+ <h4><span class="qn">V7</span>Cauer I of Z(s) = s(s²+4)(s²+6) / [(s²+1)(s²+5)]</h4>
+ <p class="src">Supplementary June 2024 Q6b</p>
+ <p>N = s⁵ + 10s³ + 24s, D = s⁴ + 6s² + 5. Divide repeatedly (descending): quotient s, remainder 4s³ + 19s; then s/4, remainder (5/4)s² + 5; then 16s/5, remainder 3s; then 5s/12, remainder 5; then 3s/5.</p>
+ <figure class="sch"><div class="scroll"><svg viewBox="0 0 628 188" width="628" height="188" role="img" aria-label="Cauer I LC ladder"><path d="M14.0 46.0L44.0 46.0" class="w"/><path d="M44.0 46.0L60.0 46.0" class="w"/><g transform="translate(60.0,46.0)"><path d="M0 0H14.0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0H64" class="w"/></g><path d="M124.0 46.0L140.0 46.0" class="w"/><text x="92.0" y="30.0" text-anchor="middle">1 H</text><path d="M140.0 46.0L268.0 46.0" class="w"/><path d="M174.0 46.0L174.0 74.0" class="w"/><g transform="translate(174.0,74.0) rotate(90)"><path d="M0 0H28.0M36.0 0H64" class="w"/><path d="M28.0 -11V11M36.0 -11V11" class="w p"/></g><path d="M174.0 138.0L174.0 166.0" class="w"/><text x="192.0" y="111.0" text-anchor="start">1/4 F</text><circle cx="174" cy="46" r="2.6" class="d"/><circle cx="174" cy="166" r="2.6" class="d"/><path d="M268.0 46.0L284.0 46.0" class="w"/><g transform="translate(284.0,46.0)"><path d="M0 0H14.0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0H64" class="w"/></g><path d="M348.0 46.0L364.0 46.0" class="w"/><text x="316.0" y="30.0" text-anchor="middle">16/5 H</text><path d="M364.0 46.0L492.0 46.0" class="w"/><path d="M398.0 46.0L398.0 74.0" class="w"/><g transform="translate(398.0,74.0) rotate(90)"><path d="M0 0H28.0M36.0 0H64" class="w"/><path d="M28.0 -11V11M36.0 -11V11" class="w p"/></g><path d="M398.0 138.0L398.0 166.0" class="w"/><text x="416.0" y="111.0" text-anchor="start">5/12 F</text><circle cx="398" cy="46" r="2.6" class="d"/><circle cx="398" cy="166" r="2.6" class="d"/><path d="M492.0 46.0L508.0 46.0" class="w"/><g transform="translate(508.0,46.0)"><path d="M0 0H14.0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0H64" class="w"/></g><path d="M572.0 46.0L588.0 46.0" class="w"/><text x="540.0" y="30.0" text-anchor="middle">3/5 H</text><path d="M588.0 46.0L588.0 166.0" class="w"/><path d="M14.0 166.0L588.0 166.0" class="w"/><circle cx="14" cy="46" r="4.5" class="t"/><circle cx="14" cy="166" r="4.5" class="t"/><text x="10.0" y="111.0" text-anchor="start">Z(s)</text></svg></div><figcaption>Cauer I LC ladder</figcaption></figure>
+ <div class="ans">Series L 1 H, shunt C 1/4 F, series L 16/5 H, shunt C 5/12 F, series L 3/5 H.</div>
+</article>
+
+<article class="q" id="v8">
+ <h4><span class="qn">V8</span>Foster I and II of the RC function Z(s) = (2s² + 12s + 16) / (s² + 4s + 3)</h4>
+ <p class="src">Main 2022-23 Q6b; Foster I of the same function in CT-II 2025-26 Q4a</p>
+ <p>Z = 2(s+2)(s+4)/[(s+1)(s+3)]: pole nearest the origin, so RC. Z(∞) = 2 gives a series resistor.</p>
+ <p><b>Foster I:</b> \(Z=2+\dfrac{3}{s+1}+\dfrac{1}{s+3}\) (residues: 2·1·3/2 = 3 at s = −1, 2·(−1)(1)/(−2) = 1 at s = −3).</p>
+ <figure class="sch"><div class="scroll"><svg viewBox="0 0 420 188" width="420" height="188" role="img" aria-label="Foster I (RC)"><path d="M14.0 46.0L44.0 46.0" class="w"/><path d="M44.0 46.0L60.0 46.0" class="w"/><g transform="translate(60.0,46.0)"><path d="M0 0H14.0L17.0 -6L23.0 6L29.0 -6L35.0 6L41.0 -6L47.0 6L50.0 0H64" class="w"/></g><path d="M124.0 46.0L140.0 46.0" class="w"/><text x="92.0" y="30.0" text-anchor="middle">2 Ω</text><path d="M140.0 46.0L154.0 46.0" class="w"/><path d="M246.0 46.0L260.0 46.0" class="w"/><path d="M154.0 29.0L154.0 63.0" class="w"/><path d="M246.0 29.0L246.0 63.0" class="w"/><path d="M154.0 29.0L168.0 29.0" class="w"/><g transform="translate(168.0,29.0)"><path d="M0 0H14.0L17.0 -6L23.0 6L29.0 -6L35.0 6L41.0 -6L47.0 6L50.0 0H64" class="w"/></g><path d="M232.0 29.0L246.0 29.0" class="w"/><path d="M154.0 63.0L168.0 63.0" class="w"/><g transform="translate(168.0,63.0)"><path d="M0 0H28.0M36.0 0H64" class="w"/><path d="M28.0 -11V11M36.0 -11V11" class="w p"/></g><path d="M232.0 63.0L246.0 63.0" class="w"/><text x="200.0" y="13.0" text-anchor="middle">3 Ω</text><text x="200.0" y="89.0" text-anchor="middle">1/3 F</text><circle cx="154" cy="46" r="2.6" class="d"/><circle cx="246" cy="46" r="2.6" class="d"/><path d="M260.0 46.0L274.0 46.0" class="w"/><path d="M366.0 46.0L380.0 46.0" class="w"/><path d="M274.0 29.0L274.0 63.0" class="w"/><path d="M366.0 29.0L366.0 63.0" class="w"/><path d="M274.0 29.0L288.0 29.0" class="w"/><g transform="translate(288.0,29.0)"><path d="M0 0H14.0L17.0 -6L23.0 6L29.0 -6L35.0 6L41.0 -6L47.0 6L50.0 0H64" class="w"/></g><path d="M352.0 29.0L366.0 29.0" class="w"/><path d="M274.0 63.0L288.0 63.0" class="w"/><g transform="translate(288.0,63.0)"><path d="M0 0H28.0M36.0 0H64" class="w"/><path d="M28.0 -11V11M36.0 -11V11" class="w p"/></g><path d="M352.0 63.0L366.0 63.0" class="w"/><text x="320.0" y="13.0" text-anchor="middle">1/3 Ω</text><text x="320.0" y="89.0" text-anchor="middle">1 F</text><circle cx="274" cy="46" r="2.6" class="d"/><circle cx="366" cy="46" r="2.6" class="d"/><path d="M380.0 46.0L380.0 166.0" class="w"/><path d="M14.0 166.0L380.0 166.0" class="w"/><circle cx="14" cy="46" r="4.5" class="t"/><circle cx="14" cy="166" r="4.5" class="t"/><text x="10.0" y="111.0" text-anchor="start">Z(s)</text></svg></div><figcaption>Foster I (RC)</figcaption></figure>
+ <p><b>Foster II:</b> \(\dfrac{Y}{s}=\dfrac{3/16}{s}+\dfrac{1/8}{s+2}+\dfrac{3/16}{s+4}\), so \(Y=\dfrac3{16}+\dfrac{(1/8)s}{s+2}+\dfrac{(3/16)s}{s+4}\). Each \(\frac{ks}{s+\sigma}\) is a series R–C branch with R = 1/k, C = k/σ.</p>
+ <figure class="sch"><div class="scroll"><svg viewBox="0 0 468 188" width="468" height="188" role="img" aria-label="Foster II (RC)"><path d="M14.0 46.0L44.0 46.0" class="w"/><path d="M44.0 46.0L172.0 46.0" class="w"/><path d="M78.0 46.0L78.0 74.0" class="w"/><g transform="translate(78.0,74.0) rotate(90)"><path d="M0 0H14.0L17.0 -6L23.0 6L29.0 -6L35.0 6L41.0 -6L47.0 6L50.0 0H64" class="w"/></g><path d="M78.0 138.0L78.0 166.0" class="w"/><text x="96.0" y="111.0" text-anchor="start">16/3 Ω</text><circle cx="78" cy="46" r="2.6" class="d"/><circle cx="78" cy="166" r="2.6" class="d"/><path d="M172.0 46.0L300.0 46.0" class="w"/><path d="M206.0 46.0L206.0 42.0" class="w"/><g transform="translate(206.0,42.0) rotate(90)"><path d="M0 0H14.0L17.0 -6L23.0 6L29.0 -6L35.0 6L41.0 -6L47.0 6L50.0 0H64" class="w"/></g><g transform="translate(206.0,106.0) rotate(90)"><path d="M0 0H28.0M36.0 0H64" class="w"/><path d="M28.0 -11V11M36.0 -11V11" class="w p"/></g><path d="M206.0 170.0L206.0 166.0" class="w"/><text x="224.0" y="79.0" text-anchor="start">8 Ω</text><text x="224.0" y="143.0" text-anchor="start">1/16 F</text><circle cx="206" cy="46" r="2.6" class="d"/><circle cx="206" cy="166" r="2.6" class="d"/><path d="M300.0 46.0L428.0 46.0" class="w"/><path d="M334.0 46.0L334.0 42.0" class="w"/><g transform="translate(334.0,42.0) rotate(90)"><path d="M0 0H14.0L17.0 -6L23.0 6L29.0 -6L35.0 6L41.0 -6L47.0 6L50.0 0H64" class="w"/></g><g transform="translate(334.0,106.0) rotate(90)"><path d="M0 0H28.0M36.0 0H64" class="w"/><path d="M28.0 -11V11M36.0 -11V11" class="w p"/></g><path d="M334.0 170.0L334.0 166.0" class="w"/><text x="352.0" y="79.0" text-anchor="start">16/3 Ω</text><text x="352.0" y="143.0" text-anchor="start">3/64 F</text><circle cx="334" cy="46" r="2.6" class="d"/><circle cx="334" cy="166" r="2.6" class="d"/><path d="M14.0 166.0L428.0 166.0" class="w"/><circle cx="14" cy="46" r="4.5" class="t"/><circle cx="14" cy="166" r="4.5" class="t"/><text x="10.0" y="111.0" text-anchor="start">Z(s)</text></svg></div><figcaption>Foster II (RC)</figcaption></figure>
+ <div class="ans">Foster I: 2 Ω + (3 Ω ‖ 1/3 F) + (1/3 Ω ‖ 1 F). Foster II: 16/3 Ω ‖ (8 Ω + 1/16 F) ‖ (16/3 Ω + 3/64 F).</div>
+</article>
+
+<div class="box"><b>Watch for misprints.</b> CT-II 2024-25 printed Z = (s²+2)(s²+1)/[s(s²+3)] as “LC”. Its two zeros (ω = 1, 1.41) sit next to each other with no pole between, so it is not LC-realisable and Foster I gives a negative element (−2/3). If you meet one, write “poles and zeros do not alternate, so the function is not an LC function”; that statement earns the marks. The textbook version is (s²+1)(s²+3)/[s(s²+2)] = s + (3/2)/s + (1/2)s/(s²+2). Likewise “RC” (s+1)(s+3)/[4(s+2)(s+4)] has a zero nearest the origin, so it is really an RL impedance.</div>
+
+</div></div></div>
+</section>
+
+<!-- ===================== UNIT II ===================== -->
+<section id="twoport">
+<div class="band uhead"><div class="wrap">
+ <h2>2 · Two-port networks (Unit II)</h2>
+ <p>Q3 is always this unit and Q7 often has a part. Every question is one of three things: find a parameter set of a drawn network, derive a conversion or a condition, or build a T/π from given parameters.</p>
+ <div class="meta"><span><b>Repeats:</b> symmetry &amp; reciprocity of h-parameters three times; Brune’s test three times; T/π from parameters in five papers</span></div>
+</div></div>
+<div class="band"><div class="wrap"><div class="col">
+
+<h3 style="margin-top:0">Definitions (write these first in any two-port answer)</h3>
+<p>Both port currents I₁, I₂ are taken as <b>entering</b> the network.</p>
+\[\begin{aligned}
+&\textbf{Z (open-circuit):}&& V_1=Z_{11}I_1+Z_{12}I_2,\quad V_2=Z_{21}I_1+Z_{22}I_2, && Z_{11}=\left.\tfrac{V_1}{I_1}\right|_{I_2=0}\ \text{etc.}\\
+&\textbf{Y (short-circuit):}&& I_1=Y_{11}V_1+Y_{12}V_2,\quad I_2=Y_{21}V_1+Y_{22}V_2, && Y_{11}=\left.\tfrac{I_1}{V_1}\right|_{V_2=0}\ \text{etc.}\\
+&\textbf{h (hybrid):}&& V_1=h_{11}I_1+h_{12}V_2,\quad I_2=h_{21}I_1+h_{22}V_2, && h_{11}=\left.\tfrac{V_1}{I_1}\right|_{V_2=0},\ h_{12}=\left.\tfrac{V_1}{V_2}\right|_{I_1=0}\\
+&\textbf{g (inverse hybrid):}&& I_1=g_{11}V_1+g_{12}I_2,\quad V_2=g_{21}V_1+g_{22}I_2 &&\\
+&\textbf{ABCD (transmission):}&& V_1=AV_2-BI_2,\quad I_1=CV_2-DI_2, && A=\left.\tfrac{V_1}{V_2}\right|_{I_2=0},\ B=\left.\tfrac{-V_1}{I_2}\right|_{V_2=0}\\
+&\textbf{Inverse transmission:}&& V_2=A'V_1-B'I_1,\quad I_2=C'V_1-D'I_1 &&
+\end{aligned}\]
+
+<h3>Conditions for reciprocity and symmetry</h3>
+<div class="scroll"><table class="t"><thead><tr><th>Parameters</th><th>Reciprocal</th><th>Symmetric</th></tr></thead><tbody>
+ <tr><td>Z</td><td>Z₁₂ = Z₂₁</td><td>Z₁₁ = Z₂₂</td></tr>
+ <tr><td>Y</td><td>Y₁₂ = Y₂₁</td><td>Y₁₁ = Y₂₂</td></tr>
+ <tr><td>h</td><td>h₁₂ = −h₂₁</td><td>Δh = h₁₁h₂₂ − h₁₂h₂₁ = 1</td></tr>
+ <tr><td>g</td><td>g₁₂ = −g₂₁</td><td>Δg = 1</td></tr>
+ <tr><td>ABCD</td><td>AD − BC = 1</td><td>A = D</td></tr>
+ <tr><td>A′B′C′D′</td><td>A′D′ − B′C′ = 1</td><td>A′ = D′</td></tr>
+</tbody></table></div>
+<p><b>How to derive any row</b> (asked for h in Main 2025-26 Q1b, CT-I 2024-25, CT-I 2022-23; for g in Main 2025-26 Q3b and CT-I 2023-24; for ABCD, A′B′C′D′ and inverse-h in Main 2022-23 Q3b): express the Z-parameters in terms of that set, then impose Z₁₂ = Z₂₁ (reciprocity) and Z₁₁ = Z₂₂ (symmetry). For h:</p>
+<ol>
+ <li>Put I₂ = 0: 0 = h₂₁I₁ + h₂₂V₂ gives V₂ = −(h₂₁/h₂₂)I₁, so Z₂₁ = −h₂₁/h₂₂. Then V₁ = h₁₁I₁ + h₁₂V₂ = (Δh/h₂₂)I₁, so Z₁₁ = Δh/h₂₂.</li>
+ <li>Put I₁ = 0: V₂ = I₂/h₂₂, so Z₂₂ = 1/h₂₂; V₁ = h₁₂V₂, so Z₁₂ = h₁₂/h₂₂.</li>
+ <li>Z₁₂ = Z₂₁ ⇒ <b>h₁₂ = −h₂₁</b>. Z₁₁ = Z₂₂ ⇒ <b>Δh = 1</b>.</li>
+</ol>
+<p>Same route for g: Z₁₁ = 1/g₁₁, Z₁₂ = −g₁₂/g₁₁, Z₂₁ = g₂₁/g₁₁, Z₂₂ = Δg/g₁₁. For ABCD: Z₁₁ = A/C, Z₁₂ = (AD−BC)/C, Z₂₁ = 1/C, Z₂₂ = D/C. For A′B′C′D′: Z₁₁ = D′/C′, Z₁₂ = 1/C′, Z₂₁ = Δ′/C′, Z₂₂ = A′/C′.</p>
+
+<h3>Conversions that have been asked</h3>
+<div class="scroll"><table class="t"><thead><tr><th>Asked as</th><th>Result</th><th>Paper</th></tr></thead><tbody>
+ <tr><td>h in terms of ABCD</td><td>\(h_{11}=\frac BD,\ h_{12}=\frac{AD-BC}{D},\ h_{21}=-\frac1D,\ h_{22}=\frac CD\)</td><td>Main 22-23, Supp 24</td></tr>
+ <tr><td>ABCD in terms of h</td><td>\(A=-\frac{\Delta h}{h_{21}},\ B=-\frac{h_{11}}{h_{21}},\ C=-\frac{h_{22}}{h_{21}},\ D=-\frac1{h_{21}}\)</td><td>CT-I 26-27</td></tr>
+ <tr><td>Z in terms of ABCD</td><td>\(Z_{11}=\frac AC,\ Z_{12}=\frac{AD-BC}{C},\ Z_{21}=\frac1C,\ Z_{22}=\frac DC\)</td><td>CT-I 23-24</td></tr>
+ <tr><td>ABCD in terms of Z</td><td>\(A=\frac{Z_{11}}{Z_{21}},\ B=\frac{\Delta Z}{Z_{21}},\ C=\frac1{Z_{21}},\ D=\frac{Z_{22}}{Z_{21}}\)</td><td>CT-I 24-25</td></tr>
+ <tr><td>Z in terms of h</td><td>\(Z_{11}=\frac{\Delta h}{h_{22}},\ Z_{12}=\frac{h_{12}}{h_{22}},\ Z_{21}=-\frac{h_{21}}{h_{22}},\ Z_{22}=\frac1{h_{22}}\)</td><td>CT-I 25-26</td></tr>
+ <tr><td>h in terms of Z</td><td>\(h_{11}=\frac{\Delta Z}{Z_{22}},\ h_{12}=\frac{Z_{12}}{Z_{22}},\ h_{21}=-\frac{Z_{21}}{Z_{22}},\ h_{22}=\frac1{Z_{22}}\)</td><td>CT-I 23-24</td></tr>
+ <tr><td>h in terms of Y</td><td>\(h_{11}=\frac1{Y_{11}},\ h_{12}=-\frac{Y_{12}}{Y_{11}},\ h_{21}=\frac{Y_{21}}{Y_{11}},\ h_{22}=\frac{\Delta Y}{Y_{11}}\)</td><td>Main 24-25 Q3a</td></tr>
+ <tr><td>Y in terms of Z</td><td>\(Y_{11}=\frac{Z_{22}}{\Delta Z},\ Y_{12}=-\frac{Z_{12}}{\Delta Z},\ Y_{21}=-\frac{Z_{21}}{\Delta Z},\ Y_{22}=\frac{Z_{11}}{\Delta Z}\)</td><td>Supp 24</td></tr>
+ <tr><td>ABCD in terms of g</td><td>\(A=\frac1{g_{21}},\ B=\frac{g_{22}}{g_{21}},\ C=\frac{g_{11}}{g_{21}},\ D=\frac{\Delta g}{g_{21}}\)</td><td>CT-I 22-23</td></tr>
+</tbody></table></div>
+<p><b>Derivation pattern</b> (Main 2024-25 Q3a, Y → h): from I₁ = Y₁₁V₁ + Y₁₂V₂, solve for V₁ = (1/Y₁₁)I₁ − (Y₁₂/Y₁₁)V₂, which gives h₁₁ and h₁₂. Substitute into I₂ = Y₂₁V₁ + Y₂₂V₂: I₂ = (Y₂₁/Y₁₁)I₁ + (ΔY/Y₁₁)V₂, which gives h₂₁ and h₂₂. Every conversion works this way: rearrange the first set into the form of the second, then read off the coefficients.</p>
+
+<h3>Equivalent T and π, interconnections, Brune’s test</h3>
+<div class="two">
+ <div>
+  <p><b>T from Z</b> (reciprocal): series arm at port 1 = Z₁₁ − Z₁₂; series arm at port 2 = Z₂₂ − Z₁₂; shunt arm = Z₁₂.</p>
+  <p><b>π from Y</b>: shunt at port 1 = Y₁₁ + Y₁₂; shunt at port 2 = Y₂₂ + Y₁₂; series arm admittance = −Y₁₂.</p>
+  <p><b>T ↔ π</b> (star–delta): \(R_{ab}=\frac{R_aR_b+R_bR_c+R_cR_a}{R_c}\); \(R_a=\frac{R_{ab}R_{ca}}{R_{ab}+R_{bc}+R_{ca}}\). Example (CT-I 2022-23): star 12, 17, 15 Ω gives Σ = 639, so delta arms 639/15 = 42.6 Ω, 639/12 = 53.25 Ω, 639/17 = 37.6 Ω.</p>
+ </div>
+ <div>
+  <table class="t"><thead><tr><th>Connection</th><th>Parameters add or multiply</th></tr></thead><tbody>
+   <tr><td>Series–series</td><td>Z = Z′ + Z″</td></tr>
+   <tr><td>Parallel–parallel</td><td>Y = Y′ + Y″</td></tr>
+   <tr><td>Cascade</td><td>T = T′·T″ (ABCD, in order)</td></tr>
+   <tr><td>Series–parallel</td><td>h = h′ + h″</td></tr>
+   <tr><td>Parallel–series</td><td>g = g′ + g″</td></tr>
+  </tbody></table>
+ </div>
+</div>
+<p><b>Brune’s test</b> (Main 2022-23 Q7c, CT-I 2024-25, CT-I 2025-26). When two-ports are connected in series or parallel, their parameters add only if each network still satisfies the port condition (current entering one terminal of a port leaves by the other). Brune’s test checks this:</p>
+<ul>
+ <li><b>Series connection:</b> join the input ports in series and drive them from a source; leave the output ports open, connect one pair of output terminals as they would be in the final connection, and measure the voltage between the remaining two output terminals. If it is zero, the connection is valid. Repeat with the source on the output side.</li>
+ <li><b>Parallel connection:</b> join the input ports in parallel and drive them; short-circuit each output port separately; the voltage between the two shorts must be zero. Repeat from the other side.</li>
+ <li>Three-terminal networks with a common ground line (T, π, ladders) always pass.</li>
+</ul>
+
+<h3>Solved questions</h3>
+
+<article class="q" id="ii1">
+ <h4><span class="qn">II-1</span>Transmission (ABCD) parameters of a 4 Ω – 3 Ω – 6 Ω – 5 Ω ladder</h4>
+ <p class="src">Main 2025-26 Q3a</p>
+ <figure class="sch"><div class="scroll"><svg viewBox="0 0 542 188" width="542" height="188" role="img" aria-label="Main 2025-26 Q3a network, as a cascade of four simple sections"><path d="M14.0 46.0L44.0 46.0" class="w"/><path d="M44.0 46.0L60.0 46.0" class="w"/><g transform="translate(60.0,46.0)"><path d="M0 0H14.0L17.0 -6L23.0 6L29.0 -6L35.0 6L41.0 -6L47.0 6L50.0 0H64" class="w"/></g><path d="M124.0 46.0L140.0 46.0" class="w"/><text x="92.0" y="30.0" text-anchor="middle">4 Ω</text><path d="M140.0 46.0L268.0 46.0" class="w"/><path d="M174.0 46.0L174.0 74.0" class="w"/><g transform="translate(174.0,74.0) rotate(90)"><path d="M0 0H14.0L17.0 -6L23.0 6L29.0 -6L35.0 6L41.0 -6L47.0 6L50.0 0H64" class="w"/></g><path d="M174.0 138.0L174.0 166.0" class="w"/><text x="192.0" y="111.0" text-anchor="start">3 Ω</text><circle cx="174" cy="46" r="2.6" class="d"/><circle cx="174" cy="166" r="2.6" class="d"/><path d="M268.0 46.0L284.0 46.0" class="w"/><g transform="translate(284.0,46.0)"><path d="M0 0H14.0L17.0 -6L23.0 6L29.0 -6L35.0 6L41.0 -6L47.0 6L50.0 0H64" class="w"/></g><path d="M348.0 46.0L364.0 46.0" class="w"/><text x="316.0" y="30.0" text-anchor="middle">6 Ω</text><path d="M364.0 46.0L492.0 46.0" class="w"/><path d="M398.0 46.0L398.0 74.0" class="w"/><g transform="translate(398.0,74.0) rotate(90)"><path d="M0 0H14.0L17.0 -6L23.0 6L29.0 -6L35.0 6L41.0 -6L47.0 6L50.0 0H64" class="w"/></g><path d="M398.0 138.0L398.0 166.0" class="w"/><text x="416.0" y="111.0" text-anchor="start">5 Ω</text><circle cx="398" cy="46" r="2.6" class="d"/><circle cx="398" cy="166" r="2.6" class="d"/><path d="M492.0 46.0L522.0 46.0" class="w"/><circle cx="522" cy="46" r="4.5" class="t"/><circle cx="522" cy="166" r="4.5" class="t"/><text x="524.0" y="111.0" text-anchor="end">V2</text><path d="M14.0 166.0L522.0 166.0" class="w"/><circle cx="14" cy="46" r="4.5" class="t"/><circle cx="14" cy="166" r="4.5" class="t"/><text x="10.0" y="111.0" text-anchor="start">V1</text></svg></div><figcaption>Main 2025-26 Q3a network, as a cascade of four simple sections</figcaption></figure>
+ <p><b>Cascade method:</b> a series Z has \(\begin{bmatrix}1&Z\\0&1\end{bmatrix}\), a shunt Y has \(\begin{bmatrix}1&0\\Y&1\end{bmatrix}\).
+ \[T=\begin{bmatrix}1&4\\0&1\end{bmatrix}\begin{bmatrix}1&0\\\frac13&1\end{bmatrix}\begin{bmatrix}1&6\\0&1\end{bmatrix}\begin{bmatrix}1&0\\\frac15&1\end{bmatrix}=\begin{bmatrix}\frac73&4\\\frac13&1\end{bmatrix}\begin{bmatrix}1&6\\0&1\end{bmatrix}\begin{bmatrix}1&0\\\frac15&1\end{bmatrix}=\begin{bmatrix}\frac73&18\\\frac13&3\end{bmatrix}\begin{bmatrix}1&0\\\frac15&1\end{bmatrix}=\begin{bmatrix}\frac{89}{15}&18\\\frac{14}{15}&3\end{bmatrix}\]</p>
+ <p><b>Direct method</b> (if they want it from definitions): with port 2 open, the 5 Ω carries V₂/5, the node behind the 6 Ω is at V₂ + 6V₂/5 = 11V₂/5, the 3 Ω carries 11V₂/15, so I₁ = 14V₂/15 and V₁ = 11V₂/5 + 4I₁ = 89V₂/15. With port 2 shorted, if the middle node is at V, then −I₂ = V/6, I₁ = V/6 + V/3 = V/2 and V₁ = V + 4I₁ = 3V, so B = 18, D = 3.</p>
+ <div class="ans">A = 89/15 ≈ 5.93, B = 18 Ω, C = 14/15 ≈ 0.933 S, D = 3. Check AD − BC = 89/5 − 84/5 = 1, so the network is reciprocal.</div>
+</article>
+
+<article class="q" id="ii2">
+ <h4><span class="qn">II-2</span>Condition for symmetry of g, and g-parameters of a T (8 Ω, 6 Ω shunt, 5 Ω)</h4>
+ <p class="src">Main 2025-26 Q3b</p>
+ <p>Condition: Δg = g₁₁g₂₂ − g₁₂g₂₁ = 1 (derive it as shown above). For the T:</p>
+ <ul>
+  <li>I₂ = 0: I₁ = V₁/(8+6), so g₁₁ = 1/14 S; V₂ = 6I₁ = (6/14)V₁, so g₂₁ = 3/7.</li>
+  <li>V₁ = 0 (port 1 shorted): resistance seen at port 2 is 5 + (8‖6) = 5 + 24/7 = 59/7 Ω = g₂₂; I₂ splits, and I₁ = −I₂·6/14, so g₁₂ = −3/7.</li>
+ </ul>
+ <div class="ans">g₁₁ = 1/14 S, g₁₂ = −3/7, g₂₁ = 3/7, g₂₂ = 59/7 ≈ 8.43 Ω. Δg = 59/98 + 9/49 = 11/14 ≠ 1, so not symmetric; g₁₂ = −g₂₁, so reciprocal.</div>
+</article>
+
+<article class="q" id="ii3">
+ <h4><span class="qn">II-3</span>h-parameters of a T (4 Ω, 6 Ω shunt, 8 Ω); check reciprocity</h4>
+ <p class="src">CT-I 2026-27 Q4a</p>
+ <ul>
+  <li>V₂ = 0: h₁₁ = 4 + (6‖8) = 4 + 24/7 = 52/7 Ω; current divides so I₂ = −I₁·6/14, giving h₂₁ = −3/7.</li>
+  <li>I₁ = 0: V₁ = voltage across the 6 Ω = V₂·6/14, so h₁₂ = 3/7; h₂₂ = 1/(8+6) = 1/14 S.</li>
+ </ul>
+ <div class="ans">h₁₁ = 52/7 ≈ 7.43 Ω, h₁₂ = 3/7, h₂₁ = −3/7, h₂₂ = 1/14 S. Since h₁₂ = −h₂₁ the network is reciprocal.</div>
+</article>
+
+<article class="q" id="ii4">
+ <h4><span class="qn">II-4</span>Z-parameters of a bridged-T: 4 Ω and 4 Ω series, 8 Ω shunt, 12 Ω bridge</h4>
+ <p class="src">CT-I 2026-27 Q3a</p>
+ <p>Port 2 open. From port 1 the 4 Ω arm is in parallel with the 12 Ω + 4 Ω path, then in series with the 8 Ω: 4‖16 = 3.2 Ω, so Z₁₁ = 3.2 + 8 = 11.2 Ω. Current divides 0.8I₁ (through 4 Ω) and 0.2I₁ (through 12 Ω then 4 Ω). The middle node is at 8I₁, and port 2 is 4 × 0.2I₁ above it: V₂ = 8.8I₁.</p>
+ <div class="ans">Z₁₁ = Z₂₂ = 56/5 = 11.2 Ω, Z₁₂ = Z₂₁ = 44/5 = 8.8 Ω (symmetric and reciprocal).</div>
+</article>
+
+<article class="q" id="ii5">
+ <h4><span class="qn">II-5</span>Z-parameters of a bridged-T: 4 Ω and 2 Ω series, 2 Ω shunt, 2 Ω bridge</h4>
+ <p class="src">Main 2024-25 Q3b</p>
+ <p>Port 2 open: 4‖(2+2) = 2 Ω, plus 2 Ω shunt, so Z₁₁ = 4 Ω. The current splits equally; the middle node is at 2I₁ and port 2 at 2I₁ + 2(0.5I₁) = 3I₁, so Z₂₁ = 3 Ω. Port 1 open: 2‖(2+4) = 1.5 Ω, plus 2 Ω, so Z₂₂ = 3.5 Ω.</p>
+ <div class="ans">Z₁₁ = 4 Ω, Z₁₂ = Z₂₁ = 3 Ω, Z₂₂ = 3.5 Ω.</div>
+</article>
+
+<article class="q" id="ii6">
+ <h4><span class="qn">II-6</span>Quick ones from given parameters</h4>
+ <div class="scroll"><table class="t"><thead><tr><th>Given</th><th>Asked</th><th>Answer</th><th>Paper</th></tr></thead><tbody>
+  <tr><td>Z = [12 3; 3 9] Ω</td><td>T network</td><td>9 Ω and 6 Ω series arms, 3 Ω shunt</td><td>Main 24-25 Q1b</td></tr>
+  <tr><td>Z = [12 4; 4 8] Ω</td><td>π network</td><td>Y = Z⁻¹ = [0.1 −0.05; −0.05 0.15] S → shunt 20 Ω (port 1), series 20 Ω, shunt 10 Ω (port 2)</td><td>CT-I 24-25</td></tr>
+  <tr><td>Y₁₁ = 0.08, Y₁₂ = Y₂₁ = −0.05, Y₂₂ = 0.09 S</td><td>R<sub>a</sub>, R<sub>b</sub>, R<sub>c</sub> of π</td><td>series R<sub>b</sub> = 1/0.05 = 20 Ω; R<sub>a</sub> = 1/0.03 = 33.3 Ω; R<sub>c</sub> = 1/0.04 = 25 Ω</td><td>Main 25-26 Q7a</td></tr>
+  <tr><td>Y = [12 −4; −4 8] S</td><td>circuit</td><td>π: shunt 1/8 Ω (port 1), series 1/4 Ω, shunt 1/4 Ω (port 2)</td><td>CT-I 23-24</td></tr>
+  <tr><td>Z₁₁ = 10, Z₁₂ = Z₂₁ = 5, Z₂₂ = 20 Ω</td><td>ABCD</td><td>A = 2, B = 35 Ω, C = 0.2 S, D = 4 (AD − BC = 1)</td><td>CT-I 24-25</td></tr>
+  <tr><td>same Z</td><td>h</td><td>h₁₁ = 175/20 = 8.75 Ω, h₁₂ = 0.25, h₂₁ = −0.25, h₂₂ = 0.05 S</td><td>CT-I 23-24</td></tr>
+  <tr><td>V₁ = 60I₁ + 20I₂, V₂ = 20I₁ + 40I₂</td><td>Z and Y</td><td>Z = [60 20; 20 40] Ω; ΔZ = 2000; Y₁₁ = 0.02, Y₁₂ = Y₂₁ = −0.01, Y₂₂ = 0.03 S</td><td>Supp 24</td></tr>
+  <tr><td>T: 800 Ω, 800 Ω series, 1200 Ω shunt</td><td>Z</td><td>Z₁₁ = Z₂₂ = 2000 Ω, Z₁₂ = Z₂₁ = 1200 Ω (second arm read as 800 Ω from the scan)</td><td>Supp 24 Q1b</td></tr>
+  <tr><td>Z₁₁ = 10, Z₁₂ = Z₂₁ = 6, Z₂₂ = 30 Ω</td><td>T network</td><td>4 Ω and 24 Ω series arms, 6 Ω shunt</td><td>CT-I 22-23</td></tr>
+ </tbody></table></div>
+ <p class="note">Networks with a dependent source (Main 2022-23 Q3a, Main 2024-25 Q7a): apply the same open/short definitions and write KCL including the controlled source. Expect Z₁₂ ≠ Z₂₁: such networks are not reciprocal, and a negative parameter is not a mistake.</p>
+</article>
+
+</div></div></div>
+</section>
+
+<!-- ===================== UNIT IV ===================== -->
+<section id="filters">
+<div class="band uhead"><div class="wrap">
+ <h2>3 · Filters, attenuators and equalizers (Unit IV)</h2>
+ <p>Q5 is design by formula: compute N or the prototype L and C, then draw the section with values. Memorise the table below and this unit becomes plug-and-draw.</p>
+ <div class="meta"><span><b>Repeats:</b> T attenuator 60 dB / 450 Ω twice; m-derived HPF π (500 Ω, 5 kHz, 4.5 kHz) twice; a lattice attenuator in four papers; constant-k band-pass in four</span></div>
+</div></div>
+<div class="band"><div class="wrap"><div class="col">
+
+<h3 style="margin-top:0">Short answers (Q1 material)</h3>
+<dl class="short">
+ <dt>Characteristic impedance Z₀; derivation for a symmetric T (Supp 2024 Q5a)</dt>
+ <dd>The impedance which, terminating one port of a symmetric network, makes the input impedance at the other port equal to itself. For a T with series arms Z₁/2 and shunt arm Z₂: \(Z_0=\frac{Z_1}{2}+\frac{Z_2\left(\frac{Z_1}{2}+Z_0\right)}{Z_2+\frac{Z_1}{2}+Z_0}\). Cross-multiplying, the Z₀Z₂ terms cancel and \(Z_{0T}=\sqrt{\frac{Z_1^2}{4}+Z_1Z_2}\). Also \(Z_0=\sqrt{Z_{oc}Z_{sc}}\), and for a π, \(Z_{0\pi}=Z_1Z_2/Z_{0T}\).</dd>
+ <dt>Image impedance vs iterative impedance (CT-II 2023-24, CT-II 2025-26)</dt>
+ <dd>Image impedances Z<sub>i1</sub>, Z<sub>i2</sub>: with port 2 terminated in Z<sub>i2</sub> the input impedance at port 1 is Z<sub>i1</sub>, and vice versa; Z<sub>i1</sub> = √(Z<sub>oc1</sub>Z<sub>sc1</sub>), Z<sub>i2</sub> = √(Z<sub>oc2</sub>Z<sub>sc2</sub>). Iterative impedance: the impedance which, terminating one port, makes the impedance seen at the other port equal to itself (used for chains of identical sections). For a symmetric network both equal Z₀.</dd>
+ <dt>Attenuation and propagation constant</dt>
+ <dd>With the network terminated in Z₀, γ = α + jβ = ln(I₁/I₂): α is attenuation (nepers), β is phase shift (radians). For a symmetric T or π, cosh γ = 1 + Z₁/(2Z₂). Pass band: α = 0, which happens when −1 ≤ Z₁/(4Z₂) ≤ 0.</dd>
+ <dt>Neper and decibel (Main 2024-25 Q1f)</dt>
+ <dd>α(Np) = ln(I₁/I₂); D(dB) = 20 log₁₀(I₁/I₂) = 20 log₁₀ e^α = 20α log₁₀ e = 8.686α. So 1 Np = 8.686 dB and 1 dB = 0.1151 Np.</dd>
+ <dt>Constant-k filter and its disadvantages (Supp 2024 Q1d)</dt>
+ <dd>A filter whose series and shunt impedances satisfy Z₁Z₂ = k² = R₀², independent of frequency. Disadvantages: (1) attenuation rises only slowly beyond cut-off, so it does not separate frequencies sharply; (2) Z₀ varies widely across the pass band, so it cannot stay matched to a fixed resistive load. m-derived and composite filters fix both.</dd>
+ <dt>m-derived and composite filters</dt>
+ <dd>m-derived (T type): Z₁′ = mZ₁, Z₂′ = Z₂/m + (1 − m²)Z₁/(4m), 0 &lt; m &lt; 1. It has the same Z₀T as the prototype but infinite attenuation at a chosen f∞ close to f<sub>c</sub> (sharp cut-off); attenuation falls again beyond f∞. Composite filter: a constant-k section (high far-off attenuation) + an m-derived section with f∞ near f<sub>c</sub> (sharp cut-off) + two m = 0.6 terminating half-sections (nearly constant impedance in the pass band).</dd>
+ <dt>Band-pass and band-stop sections (Main 2024-25 Q1d, CT-II 2022-23 Q1a)</dt>
+ <dd>BPF: series arm is L₁ in series with C₁; shunt arm is L₂ in parallel with C₂; both resonate at f₀ = √(f₁f₂). T: series arms L₁/2 with 2C₁ on each side, shunt L₂‖C₂. π: series L₁–C₁, shunt arms 2L₂‖C₂/2. BSF (band-elimination): series arm L₁‖C₁, shunt arm L₂ in series with C₂. T: series arms L₁/2‖2C₁, shunt L₂–C₂. π: series L₁‖C₁, shunt arms 2L₂ in series with C₂/2.</dd>
+ <dt>Attenuator; symmetrical vs asymmetrical (Main 2022-23 Q1d)</dt>
+ <dd>A resistive network that reduces a signal by a fixed amount without distortion while keeping the impedances matched. Symmetrical (T, π, lattice, bridged-T): same Z₀ at both ports, used between equal impedances. Asymmetrical (L-section, asymmetric T/π): different image impedances, used to attenuate and match unequal impedances. Lattice: two series arms R₁ and two crossed diagonal arms R₂, Z₀ = √(R₁R₂).</dd>
+ <dt>Equalizer and applications (Main 2025-26 Q1f)</dt>
+ <dd>A network whose attenuation (or phase) varies with frequency in the opposite way to a line or system, so that the overall response is flat. Types: series and shunt equalizers, and constant-resistance equalizers (full-series, full-shunt, bridged-T, lattice). Applications: telephone lines and cables, audio and broadcast chains (tone control), recording and playback, data links.</dd>
+ <dt>Inverse networks (CT-II 2023-24 Q3b)</dt>
+ <dd>Two networks are inverse with respect to R₀ if Z₁Z₂ = R₀². To get the inverse: series becomes parallel and vice versa; L becomes C = L/R₀²; C becomes L = CR₀²; R becomes R₀²/R.</dd>
+</dl>
+
+<h3>Design formulas</h3>
+<div class="scroll"><table class="t"><thead><tr><th>Filter</th><th>Prototype elements</th><th>Sections</th><th>Behaviour</th></tr></thead><tbody>
+ <tr><td><b>Constant-k LPF</b></td><td>\(L=\frac{R_0}{\pi f_c},\ C=\frac{1}{\pi f_c R_0}\)</td><td>T: L/2, C, L/2<br>π: C/2, L, C/2</td><td>Stop band f &gt; f<sub>c</sub>: α = 2 cosh⁻¹(f/f<sub>c</sub>) Np. Pass band: β = 2 sin⁻¹(f/f<sub>c</sub>).<br>\(Z_{0T}=R_0\sqrt{1-(f/f_c)^2}\), \(Z_{0\pi}=R_0/\sqrt{1-(f/f_c)^2}\)</td></tr>
+ <tr><td><b>Constant-k HPF</b></td><td>\(C=\frac{1}{4\pi f_c R_0},\ L=\frac{R_0}{4\pi f_c}\)</td><td>T: 2C, L, 2C<br>π: 2L, C, 2L</td><td>Stop band f &lt; f<sub>c</sub>: α = 2 cosh⁻¹(f<sub>c</sub>/f). Pass band: β = −2 sin⁻¹(f<sub>c</sub>/f).<br>\(Z_{0T}=R_0\sqrt{1-(f_c/f)^2}\), \(Z_{0\pi}=R_0/\sqrt{1-(f_c/f)^2}\)</td></tr>
+ <tr><td><b>Constant-k BPF</b></td><td>\(L_1=\frac{R_0}{\pi(f_2-f_1)},\ C_1=\frac{f_2-f_1}{4\pi f_1f_2R_0}\)<br>\(L_2=\frac{R_0(f_2-f_1)}{4\pi f_1f_2},\ C_2=\frac{1}{\pi R_0(f_2-f_1)}\)</td><td>series L₁–C₁, shunt L₂‖C₂</td><td>f₀ = √(f₁f₂); L₁C₁ = L₂C₂ = 1/ω₀²</td></tr>
+ <tr><td><b>Constant-k BSF</b></td><td>\(L_1=\frac{R_0(f_2-f_1)}{\pi f_1f_2},\ C_1=\frac{1}{4\pi R_0(f_2-f_1)}\)<br>\(L_2=\frac{R_0}{4\pi(f_2-f_1)},\ C_2=\frac{f_2-f_1}{\pi R_0f_1f_2}\)</td><td>series L₁‖C₁, shunt L₂–C₂</td><td>Nominal impedance \(R_0=\sqrt{L_1/C_2}=\sqrt{L_2/C_1}\)</td></tr>
+ <tr><td><b>m-derived LPF</b></td><td>\(m=\sqrt{1-(f_c/f_\infty)^2}\)</td><td>T: mL/2 each side; shunt mC in series with \(\frac{1-m^2}{4m}L\)<br>π: series mL ‖ \(\frac{1-m^2}{4m}C\); shunts mC/2</td><td rowspan="2">Infinite attenuation at f∞, where the resonant arm resonates. Same cut-off as the prototype.</td></tr>
+ <tr><td><b>m-derived HPF</b></td><td>\(m=\sqrt{1-(f_\infty/f_c)^2}\)</td><td>T: 2C/m each side; shunt L/m in series with \(\frac{4m}{1-m^2}C\)<br>π: series C/m ‖ \(\frac{4m}{1-m^2}L\); shunts 2L/m</td></tr>
+</tbody></table></div>
+<p><b>Attenuators</b>, with \(N=10^{D/20}\) (D in dB):</p>
+<div class="scroll"><table class="t"><thead><tr><th>Type</th><th>Series arm(s)</th><th>Shunt / other arm</th></tr></thead><tbody>
+ <tr><td>Symmetric T</td><td>\(R_1=R_0\frac{N-1}{N+1}\) each</td><td>\(R_2=R_0\frac{2N}{N^2-1}\)</td></tr>
+ <tr><td>Symmetric π</td><td>\(R_1=R_0\frac{N^2-1}{2N}\)</td><td>\(R_2=R_0\frac{N+1}{N-1}\) each</td></tr>
+ <tr><td>Lattice</td><td>\(R_1=R_0\frac{N-1}{N+1}\) (two)</td><td>diagonals \(R_2=R_0\frac{N+1}{N-1}\)</td></tr>
+ <tr><td>Bridged-T</td><td>two arms of R₀; bridge \(R_0(N-1)\)</td><td>\(\frac{R_0}{N-1}\)</td></tr>
+ <tr><td>L-section (terminated in R₀)</td><td>\(R_1=R_0\frac{N-1}{N}\)</td><td>\(R_2=\frac{R_0}{N-1}\) across the load</td></tr>
+</tbody></table></div>
+
+<h3>Solved questions</h3>
+
+<article class="q" id="iv1">
+ <h4><span class="qn">IV-1</span>Symmetric T attenuator: 60 dB, R₀ = 450 Ω</h4>
+ <p class="src">Main 2025-26 Q1d · CT-II 2026-27 Q1c <span class="rep">asked 2×</span></p>
+ <p>N = 10^(60/20) = 1000. R₁ = 450 × 999/1001 = 449.1 Ω; R₂ = 2 × 450 × 1000/(10⁶ − 1) = 0.90 Ω.</p>
+ <figure class="sch"><div class="scroll"><svg viewBox="0 0 414 188" width="414" height="188" role="img" aria-label="T attenuator, 60 dB, 450 Ω"><path d="M14.0 46.0L44.0 46.0" class="w"/><path d="M44.0 46.0L60.0 46.0" class="w"/><g transform="translate(60.0,46.0)"><path d="M0 0H14.0L17.0 -6L23.0 6L29.0 -6L35.0 6L41.0 -6L47.0 6L50.0 0H64" class="w"/></g><path d="M124.0 46.0L140.0 46.0" class="w"/><text x="92.0" y="30.0" text-anchor="middle">449.1 Ω</text><path d="M140.0 46.0L268.0 46.0" class="w"/><path d="M174.0 46.0L174.0 74.0" class="w"/><g transform="translate(174.0,74.0) rotate(90)"><path d="M0 0H14.0L17.0 -6L23.0 6L29.0 -6L35.0 6L41.0 -6L47.0 6L50.0 0H64" class="w"/></g><path d="M174.0 138.0L174.0 166.0" class="w"/><text x="192.0" y="111.0" text-anchor="start">0.90 Ω</text><circle cx="174" cy="46" r="2.6" class="d"/><circle cx="174" cy="166" r="2.6" class="d"/><path d="M268.0 46.0L284.0 46.0" class="w"/><g transform="translate(284.0,46.0)"><path d="M0 0H14.0L17.0 -6L23.0 6L29.0 -6L35.0 6L41.0 -6L47.0 6L50.0 0H64" class="w"/></g><path d="M348.0 46.0L364.0 46.0" class="w"/><text x="316.0" y="30.0" text-anchor="middle">449.1 Ω</text><path d="M364.0 46.0L394.0 46.0" class="w"/><circle cx="394" cy="46" r="4.5" class="t"/><circle cx="394" cy="166" r="4.5" class="t"/><path d="M14.0 166.0L394.0 166.0" class="w"/><circle cx="14" cy="46" r="4.5" class="t"/><circle cx="14" cy="166" r="4.5" class="t"/></svg></div><figcaption>T attenuator, 60 dB, 450 Ω</figcaption></figure>
+ <div class="ans">Series arms 449.1 Ω each, shunt arm 0.90 Ω.</div>
+</article>
+
+<article class="q" id="iv2">
+ <h4><span class="qn">IV-2</span>L and π attenuators: 20 dB, 600 Ω</h4>
+ <p class="src">Main 2025-26 Q5b</p>
+ <p>N = 10. π: series R₁ = 600 × 99/20 = 2970 Ω; shunts R₂ = 600 × 11/9 = 733.3 Ω. L: series R₁ = 600 × 9/10 = 540 Ω; shunt R₂ = 600/9 = 66.67 Ω.</p>
+ <figure class="sch"><div class="scroll"><svg viewBox="0 0 446 188" width="446" height="188" role="img" aria-label="Π attenuator, 20 dB, 600 Ω"><path d="M14.0 46.0L44.0 46.0" class="w"/><path d="M44.0 46.0L172.0 46.0" class="w"/><path d="M78.0 46.0L78.0 74.0" class="w"/><g transform="translate(78.0,74.0) rotate(90)"><path d="M0 0H14.0L17.0 -6L23.0 6L29.0 -6L35.0 6L41.0 -6L47.0 6L50.0 0H64" class="w"/></g><path d="M78.0 138.0L78.0 166.0" class="w"/><text x="96.0" y="111.0" text-anchor="start">733.3 Ω</text><circle cx="78" cy="46" r="2.6" class="d"/><circle cx="78" cy="166" r="2.6" class="d"/><path d="M172.0 46.0L188.0 46.0" class="w"/><g transform="translate(188.0,46.0)"><path d="M0 0H14.0L17.0 -6L23.0 6L29.0 -6L35.0 6L41.0 -6L47.0 6L50.0 0H64" class="w"/></g><path d="M252.0 46.0L268.0 46.0" class="w"/><text x="220.0" y="30.0" text-anchor="middle">2970 Ω</text><path d="M268.0 46.0L396.0 46.0" class="w"/><path d="M302.0 46.0L302.0 74.0" class="w"/><g transform="translate(302.0,74.0) rotate(90)"><path d="M0 0H14.0L17.0 -6L23.0 6L29.0 -6L35.0 6L41.0 -6L47.0 6L50.0 0H64" class="w"/></g><path d="M302.0 138.0L302.0 166.0" class="w"/><text x="320.0" y="111.0" text-anchor="start">733.3 Ω</text><circle cx="302" cy="46" r="2.6" class="d"/><circle cx="302" cy="166" r="2.6" class="d"/><path d="M396.0 46.0L426.0 46.0" class="w"/><circle cx="426" cy="46" r="4.5" class="t"/><circle cx="426" cy="166" r="4.5" class="t"/><path d="M14.0 166.0L426.0 166.0" class="w"/><circle cx="14" cy="46" r="4.5" class="t"/><circle cx="14" cy="166" r="4.5" class="t"/></svg></div><figcaption>Π attenuator, 20 dB, 600 Ω</figcaption></figure>
+ <figure class="sch"><div class="scroll"><svg viewBox="0 0 318 188" width="318" height="188" role="img" aria-label="L attenuator, 20 dB, 600 Ω (load on the right)"><path d="M14.0 46.0L44.0 46.0" class="w"/><path d="M44.0 46.0L60.0 46.0" class="w"/><g transform="translate(60.0,46.0)"><path d="M0 0H14.0L17.0 -6L23.0 6L29.0 -6L35.0 6L41.0 -6L47.0 6L50.0 0H64" class="w"/></g><path d="M124.0 46.0L140.0 46.0" class="w"/><text x="92.0" y="30.0" text-anchor="middle">540 Ω</text><path d="M140.0 46.0L268.0 46.0" class="w"/><path d="M174.0 46.0L174.0 74.0" class="w"/><g transform="translate(174.0,74.0) rotate(90)"><path d="M0 0H14.0L17.0 -6L23.0 6L29.0 -6L35.0 6L41.0 -6L47.0 6L50.0 0H64" class="w"/></g><path d="M174.0 138.0L174.0 166.0" class="w"/><text x="192.0" y="111.0" text-anchor="start">66.67 Ω</text><circle cx="174" cy="46" r="2.6" class="d"/><circle cx="174" cy="166" r="2.6" class="d"/><path d="M268.0 46.0L298.0 46.0" class="w"/><circle cx="298" cy="46" r="4.5" class="t"/><circle cx="298" cy="166" r="4.5" class="t"/><path d="M14.0 166.0L298.0 166.0" class="w"/><circle cx="14" cy="46" r="4.5" class="t"/><circle cx="14" cy="166" r="4.5" class="t"/></svg></div><figcaption>L attenuator, 20 dB, 600 Ω (load on the right)</figcaption></figure>
+ <div class="ans">π: 2970 Ω series, 733.3 Ω each shunt. L: 540 Ω series, 66.67 Ω shunt.</div>
+</article>
+
+<article class="q" id="iv3">
+ <h4><span class="qn">IV-3</span>Lattice and L attenuators from class tests</h4>
+ <div class="scroll"><table class="t"><thead><tr><th>Asked</th><th>N</th><th>Answer</th><th>Paper</th></tr></thead><tbody>
+  <tr><td>Lattice, 300 Ω, 20 dB</td><td class="num">10</td><td>series 245.5 Ω, diagonals 366.7 Ω</td><td>CT-II 25-26 Q3b</td></tr>
+  <tr><td>Lattice, 100 Ω, 10 dB</td><td class="num">3.162</td><td>series 51.95 Ω, diagonals 192.5 Ω</td><td>CT-II 24-25 Q1b</td></tr>
+  <tr><td>Lattice, 900 Ω, 20 dB</td><td class="num">10</td><td>series 736.4 Ω, diagonals 1100 Ω</td><td>CT-II 22-23 Q3b</td></tr>
+  <tr><td>L-type, 50 Ω, 30 dB</td><td class="num">31.62</td><td>series 48.42 Ω, shunt 1.633 Ω</td><td>CT-II 23-24 Q1b</td></tr>
+ </tbody></table></div>
+</article>
+
+<article class="q" id="iv4">
+ <h4><span class="qn">IV-4</span>T-section with series arm 200 Ω and shunt arm 400 Ω: find Z₀ and attenuation</h4>
+ <p class="src">Main 2024-25 Q5b</p>
+ <p>Read “series arm 200 Ω” as the full series arm Z₁ = 200 Ω (100 Ω each side), Z₂ = 400 Ω. Then \(Z_0=\sqrt{100^2+200\times400}=\sqrt{90\,000}=300\ \Omega\); cosh γ = 1 + Z₁/(2Z₂) = 1.25, so α = cosh⁻¹1.25 = ln 2 = 0.693 Np. Check: N = (100 + 400 + 300)/400 = 2.</p>
+ <div class="ans">Z₀ = 300 Ω; attenuation 0.693 Np = 6.02 dB.</div>
+ <p class="note">If you read it as 200 Ω in each half-arm: Z₀ = √(200² + 2·200·400) = 447.2 Ω, N = (200 + 400 + 447.2)/400 = 2.618, attenuation 8.36 dB. Write your reading in the first line; either is marked right if stated.</p>
+</article>
+
+<article class="q" id="iv5">
+ <h4><span class="qn">IV-5</span>Constant-k LPF, T-section, R₀ = 600 Ω, f<sub>c</sub> = 5 kHz</h4>
+ <p class="src">Main 2025-26 Q5a</p>
+ <p>L = 600/(π·5000) = 38.2 mH; C = 1/(π·5000·600) = 0.106 µF. T-section: L/2 = 19.1 mH each side, shunt 0.106 µF.</p>
+ <figure class="sch"><div class="scroll"><svg viewBox="0 0 414 188" width="414" height="188" role="img" aria-label="Constant-k LPF, T-section: L/2, C, L/2"><path d="M14.0 46.0L44.0 46.0" class="w"/><path d="M44.0 46.0L60.0 46.0" class="w"/><g transform="translate(60.0,46.0)"><path d="M0 0H14.0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0H64" class="w"/></g><path d="M124.0 46.0L140.0 46.0" class="w"/><text x="92.0" y="30.0" text-anchor="middle">19.1 mH</text><path d="M140.0 46.0L268.0 46.0" class="w"/><path d="M174.0 46.0L174.0 74.0" class="w"/><g transform="translate(174.0,74.0) rotate(90)"><path d="M0 0H28.0M36.0 0H64" class="w"/><path d="M28.0 -11V11M36.0 -11V11" class="w p"/></g><path d="M174.0 138.0L174.0 166.0" class="w"/><text x="192.0" y="111.0" text-anchor="start">0.106 µF</text><circle cx="174" cy="46" r="2.6" class="d"/><circle cx="174" cy="166" r="2.6" class="d"/><path d="M268.0 46.0L284.0 46.0" class="w"/><g transform="translate(284.0,46.0)"><path d="M0 0H14.0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0H64" class="w"/></g><path d="M348.0 46.0L364.0 46.0" class="w"/><text x="316.0" y="30.0" text-anchor="middle">19.1 mH</text><path d="M364.0 46.0L394.0 46.0" class="w"/><circle cx="394" cy="46" r="4.5" class="t"/><circle cx="394" cy="166" r="4.5" class="t"/><path d="M14.0 166.0L394.0 166.0" class="w"/><circle cx="14" cy="46" r="4.5" class="t"/><circle cx="14" cy="166" r="4.5" class="t"/></svg></div><figcaption>Constant-k LPF, T-section: L/2, C, L/2</figcaption></figure>
+ <ol type="i">
+  <li>18 dB = 18/8.686 = 2.072 Np = 2 cosh⁻¹(f/f<sub>c</sub>), so f/f<sub>c</sub> = cosh 1.036 = 1.587 and <b>f = 7.93 kHz</b>.</li>
+  <li>At 10 kHz, f/f<sub>c</sub> = 2: α = 2 cosh⁻¹2 = 2.634 Np = <b>22.9 dB</b>.</li>
+  <li>Z₀T = 600√(1 − (f/f<sub>c</sub>)²): 600 Ω at very low frequency; at 2 kHz, 600√0.84 = <b>549.9 Ω</b>.</li>
+  <li>At 2 kHz: β = 2 sin⁻¹(0.4) = <b>47.16° = 0.823 rad</b>.</li>
+ </ol>
+ <div class="ans">L/2 = 19.1 mH, C = 0.106 µF; 7.93 kHz; 22.9 dB; Z₀T = 549.9 Ω at 2 kHz; β = 47.2°.</div>
+</article>
+
+<article class="q" id="iv6">
+ <h4><span class="qn">IV-6</span>Constant-k HPF, f<sub>c</sub> = 5 kHz, R₀ = 450 Ω, with the design procedure</h4>
+ <p class="src">Main 2024-25 Q5a</p>
+ <p>Procedure: (1) from R₀ = √(L/C) and f<sub>c</sub> = 1/(4π√(LC)) obtain C = 1/(4πf<sub>c</sub>R₀) and L = R₀/(4πf<sub>c</sub>); (2) arrange as T (2C, L, 2C) or π (2L, C, 2L); (3) state Z₀ and α, β expressions. Here C = 35.37 nF, L = 7.16 mH.</p>
+ <figure class="sch"><div class="scroll"><svg viewBox="0 0 414 188" width="414" height="188" role="img" aria-label="Constant-k HPF, T-section: 2C, L, 2C"><path d="M14.0 46.0L44.0 46.0" class="w"/><path d="M44.0 46.0L60.0 46.0" class="w"/><g transform="translate(60.0,46.0)"><path d="M0 0H28.0M36.0 0H64" class="w"/><path d="M28.0 -11V11M36.0 -11V11" class="w p"/></g><path d="M124.0 46.0L140.0 46.0" class="w"/><text x="92.0" y="30.0" text-anchor="middle">70.7 nF</text><path d="M140.0 46.0L268.0 46.0" class="w"/><path d="M174.0 46.0L174.0 74.0" class="w"/><g transform="translate(174.0,74.0) rotate(90)"><path d="M0 0H14.0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0H64" class="w"/></g><path d="M174.0 138.0L174.0 166.0" class="w"/><text x="192.0" y="111.0" text-anchor="start">7.16 mH</text><circle cx="174" cy="46" r="2.6" class="d"/><circle cx="174" cy="166" r="2.6" class="d"/><path d="M268.0 46.0L284.0 46.0" class="w"/><g transform="translate(284.0,46.0)"><path d="M0 0H28.0M36.0 0H64" class="w"/><path d="M28.0 -11V11M36.0 -11V11" class="w p"/></g><path d="M348.0 46.0L364.0 46.0" class="w"/><text x="316.0" y="30.0" text-anchor="middle">70.7 nF</text><path d="M364.0 46.0L394.0 46.0" class="w"/><circle cx="394" cy="46" r="4.5" class="t"/><circle cx="394" cy="166" r="4.5" class="t"/><path d="M14.0 166.0L394.0 166.0" class="w"/><circle cx="14" cy="46" r="4.5" class="t"/><circle cx="14" cy="166" r="4.5" class="t"/></svg></div><figcaption>Constant-k HPF, T-section: 2C, L, 2C</figcaption></figure>
+ <div class="ans">T: series 2C = 70.7 nF each side, shunt L = 7.16 mH. π: series C = 35.4 nF, shunts 2L = 14.3 mH each.</div>
+</article>
+
+<article class="q" id="iv7">
+ <h4><span class="qn">IV-7</span>π-section constant-k HPF, f<sub>c</sub> = 20 kHz, R₀ = 500 Ω; Z₀ and β at 25 kHz</h4>
+ <p class="src">CT-II 2025-26 Q3a</p>
+ <p>C = 1/(4π·20 000·500) = 7.96 nF; L = 500/(4π·20 000) = 1.99 mH. π: series C = 7.96 nF, shunts 2L = 3.98 mH. At 25 kHz, f<sub>c</sub>/f = 0.8: Z₀π = 500/√(1 − 0.64) = 833.3 Ω; β = −2 sin⁻¹0.8 = −106.3°.</p>
+ <div class="ans">Z₀π = 833.3 Ω (Z₀T = 300 Ω); β = −106.3° (−1.855 rad).</div>
+</article>
+
+<article class="q" id="iv8">
+ <h4><span class="qn">IV-8</span>Constant-k band-pass, f₁ = 4 kHz, f₂ = 10 kHz, R₀ = 500 Ω</h4>
+ <p class="src">CT-II 2026-27 Q3a; same formulas in Supp 2024 Q5b and Main 2022-23 Q5b</p>
+ <p>f₂ − f₁ = 6 kHz, f₁f₂ = 4 × 10⁷. L₁ = 500/(π·6000) = 26.53 mH; C₁ = 6000/(4π·4×10⁷·500) = 23.87 nF; L₂ = 500·6000/(4π·4×10⁷) = 5.97 mH; C₂ = 1/(π·500·6000) = 0.106 µF. f₀ = √(f₁f₂) = 6.32 kHz.</p>
+ <figure class="sch"><div class="scroll"><svg viewBox="0 0 646 188" width="646" height="188" role="img" aria-label="Constant-k BPF, T-section"><path d="M14.0 46.0L44.0 46.0" class="w"/><path d="M44.0 46.0L59.0 46.0" class="w"/><g transform="translate(59.0,46.0)"><path d="M0 0H14.0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0H64" class="w"/></g><g transform="translate(123.0,46.0)"><path d="M0 0H28.0M36.0 0H64" class="w"/><path d="M28.0 -11V11M36.0 -11V11" class="w p"/></g><path d="M187.0 46.0L202.0 46.0" class="w"/><text x="91.0" y="30.0" text-anchor="middle">L1/2 = 13.26 mH</text><text x="155.0" y="74.0" text-anchor="middle">2C1 = 47.75 nF</text><path d="M202.0 46.0L438.0 46.0" class="w"/><path d="M320.0 46.0L320.0 60.0" class="w"/><path d="M304.0 60.0L336.0 60.0" class="w"/><path d="M320.0 166.0L320.0 152.0" class="w"/><path d="M304.0 152.0L336.0 152.0" class="w"/><path d="M304.0 60.0L304.0 74.0" class="w"/><g transform="translate(304.0,74.0) rotate(90)"><path d="M0 0H14.0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0H64" class="w"/></g><path d="M304.0 138.0L304.0 152.0" class="w"/><path d="M336.0 60.0L336.0 74.0" class="w"/><g transform="translate(336.0,74.0) rotate(90)"><path d="M0 0H28.0M36.0 0H64" class="w"/><path d="M28.0 -11V11M36.0 -11V11" class="w p"/></g><path d="M336.0 138.0L336.0 152.0" class="w"/><text x="288.0" y="111.0" text-anchor="end">L2 = 5.97 mH</text><text x="354.0" y="111.0" text-anchor="start">C2 = 0.106 µF</text><circle cx="320.0" cy="46" r="2.6" class="d"/><circle cx="320.0" cy="166" r="2.6" class="d"/><path d="M438.0 46.0L453.0 46.0" class="w"/><g transform="translate(453.0,46.0)"><path d="M0 0H14.0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0H64" class="w"/></g><g transform="translate(517.0,46.0)"><path d="M0 0H28.0M36.0 0H64" class="w"/><path d="M28.0 -11V11M36.0 -11V11" class="w p"/></g><path d="M581.0 46.0L596.0 46.0" class="w"/><text x="485.0" y="30.0" text-anchor="middle">13.26 mH</text><text x="549.0" y="74.0" text-anchor="middle">47.75 nF</text><path d="M596.0 46.0L626.0 46.0" class="w"/><circle cx="626" cy="46" r="4.5" class="t"/><circle cx="626" cy="166" r="4.5" class="t"/><path d="M14.0 166.0L626.0 166.0" class="w"/><circle cx="14" cy="46" r="4.5" class="t"/><circle cx="14" cy="166" r="4.5" class="t"/></svg></div><figcaption>Constant-k BPF, T-section</figcaption></figure>
+ <div class="ans">T-section: each series arm 13.26 mH in series with 47.75 nF; shunt arm 5.97 mH ‖ 0.106 µF.</div>
+ <p class="note">Supp 2024 (1–4 kHz, 600 Ω): L₁ = 63.66 mH, C₁ = 99.47 nF, L₂ = 35.81 mH, C₂ = 0.177 µF. Main 2022-23 (3–9 kHz, 600 Ω): L₁ = 31.83 mH, C₁ = 29.47 nF, L₂ = 10.61 mH, C₂ = 88.4 nF.</p>
+</article>
+
+<article class="q" id="iv9">
+ <h4><span class="qn">IV-9</span>m-derived HPF, π-section: R₀ = 500 Ω, f<sub>c</sub> = 5 kHz, f∞ = 4.5 kHz</h4>
+ <p class="src">Main 2025-26 Q7b · CT-II 2026-27 Q3b <span class="rep">asked 2×</span></p>
+ <ol>
+  <li>m = √(1 − (f∞/f<sub>c</sub>)²) = √(1 − 0.81) = √0.19 = 0.436.</li>
+  <li>Prototype: C = 1/(4π·5000·500) = 31.83 nF; L = 500/(4π·5000) = 7.958 mH.</li>
+  <li>Series arm: C/m = 73.0 nF in parallel with (4m/(1 − m²))L = (1.744/0.81) × 7.958 = 17.13 mH.</li>
+  <li>Shunt arms: 2L/m = 36.5 mH each.</li>
+  <li>Check: the series arm resonates at 1/(2π√(73.0 nF × 17.13 mH)) = 4.50 kHz = f∞ ✓.</li>
+ </ol>
+ <figure class="sch"><div class="scroll"><svg viewBox="0 0 470 188" width="470" height="188" role="img" aria-label="m-derived HPF, Π-section (m = 0.436)"><path d="M14.0 46.0L44.0 46.0" class="w"/><path d="M44.0 46.0L172.0 46.0" class="w"/><path d="M78.0 46.0L78.0 74.0" class="w"/><g transform="translate(78.0,74.0) rotate(90)"><path d="M0 0H14.0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0H64" class="w"/></g><path d="M78.0 138.0L78.0 166.0" class="w"/><text x="96.0" y="111.0" text-anchor="start">36.5 mH</text><circle cx="78" cy="46" r="2.6" class="d"/><circle cx="78" cy="166" r="2.6" class="d"/><path d="M172.0 46.0L186.0 46.0" class="w"/><path d="M278.0 46.0L292.0 46.0" class="w"/><path d="M186.0 29.0L186.0 63.0" class="w"/><path d="M278.0 29.0L278.0 63.0" class="w"/><path d="M186.0 29.0L200.0 29.0" class="w"/><g transform="translate(200.0,29.0)"><path d="M0 0H28.0M36.0 0H64" class="w"/><path d="M28.0 -11V11M36.0 -11V11" class="w p"/></g><path d="M264.0 29.0L278.0 29.0" class="w"/><path d="M186.0 63.0L200.0 63.0" class="w"/><g transform="translate(200.0,63.0)"><path d="M0 0H14.0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0H64" class="w"/></g><path d="M264.0 63.0L278.0 63.0" class="w"/><text x="232.0" y="13.0" text-anchor="middle">C/m = 73.0 nF</text><text x="232.0" y="89.0" text-anchor="middle">17.13 mH</text><circle cx="186" cy="46" r="2.6" class="d"/><circle cx="278" cy="46" r="2.6" class="d"/><path d="M292.0 46.0L420.0 46.0" class="w"/><path d="M326.0 46.0L326.0 74.0" class="w"/><g transform="translate(326.0,74.0) rotate(90)"><path d="M0 0H14.0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0H64" class="w"/></g><path d="M326.0 138.0L326.0 166.0" class="w"/><text x="344.0" y="111.0" text-anchor="start">36.5 mH</text><circle cx="326" cy="46" r="2.6" class="d"/><circle cx="326" cy="166" r="2.6" class="d"/><path d="M420.0 46.0L450.0 46.0" class="w"/><circle cx="450" cy="46" r="4.5" class="t"/><circle cx="450" cy="166" r="4.5" class="t"/><path d="M14.0 166.0L450.0 166.0" class="w"/><circle cx="14" cy="46" r="4.5" class="t"/><circle cx="14" cy="166" r="4.5" class="t"/></svg></div><figcaption>m-derived HPF, Π-section (m = 0.436)</figcaption></figure>
+ <div class="ans">m = 0.436; series arm 73.0 nF ‖ 17.13 mH; shunt arms 36.5 mH each.</div>
+</article>
+
+<article class="q" id="iv10">
+ <h4><span class="qn">IV-10</span>m-derived LPF, T-section: f<sub>c</sub> = 1 kHz, R₀ = 600 Ω, f∞ = 1050 Hz</h4>
+ <p class="src">CT-II 2024-25 Q3a</p>
+ <p>m = √(1 − (1000/1050)²) = 0.305. Prototype L = 600/(π·1000) = 191 mH, C = 1/(π·1000·600) = 0.531 µF. Series arms mL/2 = 29.1 mH; shunt mC = 0.162 µF in series with (1 − m²)L/(4m) = 142 mH (resonates at 1050 Hz ✓).</p>
+ <figure class="sch"><div class="scroll"><svg viewBox="0 0 414 188" width="414" height="188" role="img" aria-label="m-derived LPF, T-section (m = 0.305)"><path d="M14.0 46.0L44.0 46.0" class="w"/><path d="M44.0 46.0L60.0 46.0" class="w"/><g transform="translate(60.0,46.0)"><path d="M0 0H14.0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0H64" class="w"/></g><path d="M124.0 46.0L140.0 46.0" class="w"/><text x="92.0" y="30.0" text-anchor="middle">29.1 mH</text><path d="M140.0 46.0L268.0 46.0" class="w"/><path d="M174.0 46.0L174.0 42.0" class="w"/><g transform="translate(174.0,42.0) rotate(90)"><path d="M0 0H14.0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0H64" class="w"/></g><g transform="translate(174.0,106.0) rotate(90)"><path d="M0 0H28.0M36.0 0H64" class="w"/><path d="M28.0 -11V11M36.0 -11V11" class="w p"/></g><path d="M174.0 170.0L174.0 166.0" class="w"/><text x="192.0" y="79.0" text-anchor="start">142 mH</text><text x="192.0" y="143.0" text-anchor="start">0.162 µF</text><circle cx="174" cy="46" r="2.6" class="d"/><circle cx="174" cy="166" r="2.6" class="d"/><path d="M268.0 46.0L284.0 46.0" class="w"/><g transform="translate(284.0,46.0)"><path d="M0 0H14.0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0a4.5 4.5 0 0 1 9.0 0H64" class="w"/></g><path d="M348.0 46.0L364.0 46.0" class="w"/><text x="316.0" y="30.0" text-anchor="middle">29.1 mH</text><path d="M364.0 46.0L394.0 46.0" class="w"/><circle cx="394" cy="46" r="4.5" class="t"/><circle cx="394" cy="166" r="4.5" class="t"/><path d="M14.0 166.0L394.0 166.0" class="w"/><circle cx="14" cy="46" r="4.5" class="t"/><circle cx="14" cy="166" r="4.5" class="t"/></svg></div><figcaption>m-derived LPF, T-section (m = 0.305)</figcaption></figure>
+ <div class="ans">Series arms 29.1 mH each; shunt arm 142 mH in series with 0.162 µF.</div>
+ <p class="note">CT-II 2023-24 (m-derived HPF, f<sub>c</sub> = 20 kHz, 10 Ω, m = 0.6): C = 0.398 µF, L = 39.8 µH; T: series arms 2C/m = 1.326 µF; shunt L/m = 66.3 µH in series with 4mC/(1 − m²) = 1.492 µF; f∞ = f<sub>c</sub>√(1 − m²) = 16 kHz.</p>
+</article>
+
+<article class="q" id="iv11">
+ <h4><span class="qn">IV-11</span>Two quick constant-k numericals</h4>
+ <p><b>LPF with f<sub>c</sub> = 1 kHz: frequency of 20 dB attenuation</b> (CT-II 2025-26 Q1b). 20 dB = 2.303 Np, so cosh⁻¹(f/f<sub>c</sub>) = 1.151 and f = 1 kHz × cosh 1.151 = <b>1.74 kHz</b>.</p>
+ <p><b>LPF T and π, f<sub>c</sub> = 2 kHz, 600 Ω</b> (CT-II 2022-23 Q3a). L = 95.5 mH, C = 0.265 µF. T: 47.7 mH, 0.265 µF, 47.7 mH. π: 0.133 µF, 95.5 mH, 0.133 µF.</p>
+</article>
+
+</div></div></div>
+</section>
+
+<!-- ===================== UNIT III ===================== -->
+<section id="transients">
+<div class="band uhead"><div class="wrap">
+ <h2>4 · Transients and resonance (Unit III)</h2>
+ <p>Q4 is usually one switching problem plus one resonance problem. Resonance is formula work; transients follow one recipe: find the values just before switching, write the equation after, solve with Laplace or the standard form.</p>
+ <div class="meta"><span><b>Repeats:</b> series RLC with 10 Ω, 0.01 H, 100 µF twice; 100 sin(500t + θ) on 50 Ω + 200 mH twice; “define Q-factor and power factor” twice</span></div>
+</div></div>
+<div class="band"><div class="wrap"><div class="col">
+
+<h3 style="margin-top:0">Short answers (Q1 material)</h3>
+<dl class="short">
+ <dt>Why a capacitor’s voltage cannot change instantaneously (CT-I 2026-27 Q1e)</dt>
+ <dd>i = C dv/dt. A sudden jump in v would need infinite current, and the stored energy ½Cv² would change in zero time (infinite power), which no real source supplies. So v<sub>C</sub>(0⁺) = v<sub>C</sub>(0⁻). Under DC steady state dv/dt = 0, so i = 0: the capacitor acts as an open circuit. (Dually, an inductor’s current cannot jump, and under DC it acts as a short.)</dd>
+ <dt>Initial conditions and how to evaluate them (Main 2022-23 Q7a)</dt>
+ <dd>The values of currents, voltages and their derivatives at t = 0⁺, just after switching; needed to fix the constants of the solution. Steps: (1) from the circuit before switching (DC steady state: L short, C open) find i<sub>L</sub>(0⁻) and v<sub>C</sub>(0⁻); (2) i<sub>L</sub>(0⁺) = i<sub>L</sub>(0⁻), v<sub>C</sub>(0⁺) = v<sub>C</sub>(0⁻); at t = 0⁺ replace L by a current source i<sub>L</sub>(0⁺) (open if zero) and C by a voltage source v<sub>C</sub>(0⁺) (short if zero); (3) solve that resistive circuit; (4) derivatives from di<sub>L</sub>/dt = v<sub>L</sub>/L and dv<sub>C</sub>/dt = i<sub>C</sub>/C.</dd>
+ <dt>Time constant</dt>
+ <dd>RL: τ = L/R; RC: τ = RC, where R is the Thevenin resistance seen by the L or C. In one τ the response completes 63.2% of its change, and it is practically complete after 5τ. Example (CT-II 2026-27 Q1a): source, R, then 2R ‖ C: after switching C sees R ‖ 2R, so τ = (2R/3)C.</dd>
+ <dt>Q-factor, power factor, powers (Main 2025-26 Q1c, Main 2024-25 Q1c)</dt>
+ <dd>Q = 2π × (maximum energy stored)/(energy dissipated per cycle). Coil: Q = ωL/R. Capacitor with series loss R: Q = 1/(ωCR). Power factor = cos φ = P/S = R/|Z|, the cosine of the angle between voltage and current. Apparent power S = VI (VA); active P = VI cos φ (W); reactive Q = VI sin φ (VAR); S² = P² + Q².</dd>
+ <dt>Bandwidth and its importance (Main 2022-23 Q1c)</dt>
+ <dd>BW = f₂ − f₁, the band between the half-power frequencies where |I| = I<sub>max</sub>/√2. For series RLC, BW = R/(2πL) = f₀/Q. A high Q means a narrow band and sharp selectivity, and the voltage across L or C at resonance is Q times the supply (voltage magnification).</dd>
+ <dt>Series vs parallel resonance (CT-II 2025-26 Q2b)</dt>
+ <dd><div class="scroll"><table class="t"><thead><tr><th></th><th>Series RLC</th><th>Parallel (R–L ‖ C)</th></tr></thead><tbody>
+  <tr><td>Resonant frequency</td><td>\(f_0=\frac{1}{2\pi\sqrt{LC}}\)</td><td>\(f_0=\frac{1}{2\pi}\sqrt{\frac1{LC}-\frac{R^2}{L^2}}\)</td></tr>
+  <tr><td>Impedance at f₀</td><td>minimum, = R</td><td>maximum, = L/(CR)</td></tr>
+  <tr><td>Current at f₀</td><td>maximum</td><td>minimum</td></tr>
+  <tr><td>Magnification</td><td>voltage (V<sub>L</sub> = V<sub>C</sub> = QV)</td><td>current (I<sub>C</sub> ≈ QI)</td></tr>
+  <tr><td>Below / above f₀</td><td>capacitive / inductive</td><td>inductive / capacitive</td></tr>
+  <tr><td>Name, use</td><td>acceptor; tuning a station</td><td>rejector; tank circuits, wave traps</td></tr>
+ </tbody></table></div></dd>
+</dl>
+
+<h3>Formulas</h3>
+\[x(t)=x(\infty)+\bigl[x(0^+)-x(\infty)\bigr]e^{-t/\tau}\qquad\text{(any first-order DC switching)}\]
+\[\text{Series RL, DC }V:\ i=\tfrac VR\left(1-e^{-Rt/L}\right)\qquad \text{Series RC, DC }V:\ v_C=V\left(1-e^{-t/RC}\right),\ i=\tfrac VR e^{-t/RC}\]
+\[\text{Series RLC: } s^2+\tfrac RLs+\tfrac1{LC}=0,\ \ s_{1,2}=-\alpha\pm\sqrt{\alpha^2-\omega_0^2},\ \ \alpha=\tfrac{R}{2L},\ \omega_0=\tfrac1{\sqrt{LC}}\ \ (\text{over-/critically/under-damped if }\alpha\gtrless\omega_0)\]
+\[\text{RL with }V_m\sin(\omega t+\theta):\ i(t)=\frac{V_m}{|Z|}\Bigl[\sin(\omega t+\theta-\phi)-\sin(\theta-\phi)\,e^{-Rt/L}\Bigr],\ \ |Z|=\sqrt{R^2+\omega^2L^2},\ \phi=\tan^{-1}\tfrac{\omega L}{R}\]
+\[\text{Series resonance: }\omega_0=\tfrac{1}{\sqrt{LC}},\ Q=\tfrac{\omega_0L}{R}=\tfrac1R\sqrt{\tfrac LC},\ BW=\tfrac{R}{2\pi L},\ f_{1,2}=\mp\tfrac{R}{4\pi L}+\sqrt{\left(\tfrac{R}{4\pi L}\right)^2+f_0^2},\ f_0=\sqrt{f_1f_2}\]
+
+<h3>Solved questions</h3>
+
+<article class="q" id="iii1">
+ <h4><span class="qn">III-1</span>Series RLC, R = 10 Ω, L = 0.01 H, C = 100 µF: f₀, bandwidth, f₁, f₂</h4>
+ <p class="src">CT-II 2025-26 Q2a · CT-II 2026-27 Q2a <span class="rep">asked 2×</span></p>
+ <p>ω₀ = 1/√(0.01 × 10⁻⁴) = 1000 rad/s, so f₀ = 1000/2π = 159.2 Hz. Q = ω₀L/R = 10/10 = 1. BW = R/(2πL) = 10/(2π·0.01) = 159.2 Hz.</p>
+ <p>Half-power frequencies, exact: ω₁,₂ = ∓R/2L + √((R/2L)² + ω₀²) = ∓500 + √(250 000 + 10⁶) = ∓500 + 1118.0, so ω₁ = 618.0 rad/s and ω₂ = 1618.0 rad/s.</p>
+ <div class="ans">f₀ = 159.2 Hz, BW = 159.2 Hz, f₁ = 98.4 Hz, f₂ = 257.5 Hz (Q = 1).</div>
+ <p class="note">Because Q is only 1, the shortcut f₀ ± BW/2 (79.6 Hz, 238.7 Hz) is noticeably off; use the exact formula and you can mention the approximation.</p>
+</article>
+
+<article class="q" id="iii2">
+ <h4><span class="qn">III-2</span>v = 100 sin(500t + θ) switched at θ = 0 onto R = 50 Ω, L = 200 mH: find i(t)</h4>
+ <p class="src">Main 2025-26 Q4a · CT-II 2026-27 Q2b <span class="rep">asked 2×</span></p>
+ <ol>
+  <li>KVL for t &gt; 0: 0.2 di/dt + 50i = 100 sin 500t, with i(0⁺) = 0 (inductor current cannot jump).</li>
+  <li>ωL = 500 × 0.2 = 100 Ω; |Z| = √(50² + 100²) = 111.8 Ω; φ = tan⁻¹(100/50) = 63.43°.</li>
+  <li>Steady state: i<sub>ss</sub> = (100/111.8) sin(500t − 63.43°) = 0.894 sin(500t − 63.43°).</li>
+  <li>Transient: K e^(−Rt/L) = K e^(−250t). At t = 0: 0 = K + 0.894 sin(−63.43°), so K = 0.894 × 0.894 = 0.8.</li>
+ </ol>
+ <div class="ans">i(t) = 0.8 e^(−250t) + 0.894 sin(500t − 63.43°) A, for t &gt; 0 (time constant 4 ms).</div>
+ <p class="note">Laplace route gives the same: I(s) = 50 000/[(s² + 500²)(0.2s + 50)], so i = 0.8e^(−250t) + 0.4 sin 500t − 0.8 cos 500t.</p>
+</article>
+
+<article class="q" id="iii3">
+ <h4><span class="qn">III-3</span>Derive the resonant frequency of R₁–L in parallel with R₂–C</h4>
+ <p class="src">Main 2025-26 Q4b</p>
+ \[Y=\frac{1}{R_1+j\omega L}+\frac{1}{R_2-\frac{j}{\omega C}}=\frac{R_1-j\omega L}{R_1^2+\omega^2L^2}+\frac{R_2+\frac{j}{\omega C}}{R_2^2+\frac{1}{\omega^2C^2}}\]
+ <p>At resonance the imaginary part of Y is zero:</p>
+ \[\frac{\omega L}{R_1^2+\omega^2L^2}=\frac{1/\omega C}{R_2^2+1/\omega^2C^2}\ \Rightarrow\ \omega^2LC\,R_2^2+\frac LC=R_1^2+\omega^2L^2\ \Rightarrow\ \omega^2LC\left(R_2^2-\frac LC\right)=R_1^2-\frac LC\]
+ <div class="ans">\(\omega_0=\dfrac{1}{\sqrt{LC}}\sqrt{\dfrac{R_1^2-L/C}{R_2^2-L/C}}\), so \(f_0=\dfrac{1}{2\pi\sqrt{LC}}\sqrt{\dfrac{R_1^2-L/C}{R_2^2-L/C}}\)</div>
+ <p class="note">Add the special cases for full marks: R₁ = R₂ gives f₀ = 1/(2π√LC); R₁ = R₂ = √(L/C) gives resonance at every frequency; R₂ = 0 gives the tank formula ω₀ = √(1/LC − R₁²/L²). Real ω₀ needs both R₁², R₂² greater than L/C or both smaller.</p>
+</article>
+
+<article class="q" id="iii4">
+ <h4><span class="qn">III-4</span>Series R = 20 Ω, L = 6 H with a capacitor, resonant at 100 Hz</h4>
+ <p class="src">Main 2024-25 Q4a</p>
+ <p>The paper says “400 Hz AC source”, which must be a misprint for 400 V since resonance is at 100 Hz. Taking V = 400 V:</p>
+ <ol type="i">
+  <li>C = 1/(ω₀²L) = 1/((2π·100)² × 6) = 0.422 µF.</li>
+  <li>I = V/R = 20 A; Q = ω₀L/R = 628.3 × 6/20 = 188.5; V<sub>C</sub> = QV = 75.4 kV.</li>
+  <li>Maximum energy stored = ½L I<sub>m</sub>² = ½ × 6 × (20√2)² = 2400 J.</li>
+  <li>BW = R/(2πL) = 0.531 Hz, so f₁ = 99.73 Hz, f₂ = 100.27 Hz.</li>
+ </ol>
+ <div class="ans">C = 0.422 µF; V<sub>C</sub> = 75.4 kV; W<sub>max</sub> = 2400 J; f₁ = 99.73 Hz, f₂ = 100.27 Hz.</div>
+</article>
+
+<article class="q" id="iii5">
+ <h4><span class="qn">III-5</span>Ramp v = 2.5t V applied to R = 2 Ω, L = 4 H: find i(t) and v<sub>L</sub> at t = 4 s</h4>
+ <p class="src">Main 2024-25 Q4b</p>
+ <p>\(I(s)=\dfrac{2.5}{s^2(4s+2)}=0.625\left[\dfrac{2}{s^2}-\dfrac{4}{s}+\dfrac{4}{s+0.5}\right]\Rightarrow i(t)=1.25t-2.5+2.5e^{-0.5t}\ \text{A}\); \(v_L=4\,\dfrac{di}{dt}=5\left(1-e^{-0.5t}\right)\ \text{V}\).</p>
+ <div class="ans">At t = 4 s: i = 2.5 + 2.5e⁻² = 2.84 A; v<sub>L</sub> = 5(1 − e⁻²) = 4.32 V. (Check: 2 × 2.84 + 4.32 = 10 V = 2.5 × 4.)</div>
+</article>
+
+<article class="q" id="iii6">
+ <h4><span class="qn">III-6</span>More switching problems from your papers</h4>
+ <div class="scroll"><table class="t"><thead><tr><th>Circuit</th><th>Working</th><th>Answer</th><th>Paper</th></tr></thead><tbody>
+  <tr><td>24 V switched onto 12 Ω ‖ (4 Ω + 8 H); find i₂</td><td>The RL branch sits directly across the ideal source; τ = 8/4 = 2 s</td><td>i₂ = 6(1 − e^(−0.5t)) A</td><td>Main 24-25 Q7b</td></tr>
+  <tr><td>24 V, 6 Ω, 12 Ω, 2 Ω, 2 µF; switch opened at t = 0</td><td>Before: v<sub>C</sub> = 24 × 12/18 = 16 V. After: C discharges through 2 + 12 = 14 Ω, τ = 28 µs</td><td>v<sub>C</sub> = 16e^(−35 714t) V; i₂ has magnitude 1.14e^(−35 714t) A, flowing out of the capacitor’s + plate through 2 Ω and 12 Ω (negative if i₂ is drawn the other way)</td><td>CT-I 26-27 Q4b</td></tr>
+  <tr><td>200 Ω + L; current 5 mA falls to 3 mA in 5 ms</td><td>3 = 5e^(−0.005/τ) gives τ = 0.005/ln(5/3)</td><td>τ = 9.79 ms, L = Rτ = 1.96 H</td><td>Main 22-23 Q4a</td></tr>
+  <tr><td>15 V, 10 Ω, switch opened; 3 kΩ ‖ 90 mH</td><td>i<sub>L</sub>(0) = 15/10 = 1.5 A; τ = 0.09/3000 = 30 µs</td><td>i<sub>L</sub> = 1.5e^(−33 333t) A; v<sub>L</sub> = −4.5e^(−33 333t) kV</td><td>CT-I 23-24 Q4a</td></tr>
+  <tr><td>6 V, 2 Ω, switch opened; 3 Ω, 2 H, 1 F loop</td><td>v<sub>C</sub>(0) = 3.6 V, i(0) = 0; I(s) = 3.6/(2s² + 3s + 1)</td><td>i(t) = 3.6(e^(−0.5t) − e^(−t)) A (overdamped)</td><td>CT-I 25-26 Q4b</td></tr>
+  <tr><td>3 A source with 0.5 Ω; switch closes onto 1 Ω ‖ 300 mH</td><td>R<sub>th</sub> = 0.5 ‖ 1 = 1/3 Ω; τ = 0.9 s; v(0⁺) = 3 × 1/3</td><td>v(t) = e^(−t/0.9) V</td><td>CT-II 24-25 Q2a</td></tr>
+  <tr><td>100 cos(100t + π/4) switched onto 20 Ω + 1 µF</td><td>X<sub>C</sub> = 10 kΩ, φ = 89.89° leading; i(0⁺) = 100 cos 45°/20 = 3.536 A</td><td>i = 0.01 cos(100t + 134.9°) + 3.543e^(−50 000t) A</td><td>CT-II 23-24 Q2</td></tr>
+ </tbody></table></div>
+</article>
+
+<article class="q" id="iii7">
+ <h4><span class="qn">III-7</span>More resonance numericals</h4>
+ <div class="scroll"><table class="t"><thead><tr><th>Asked</th><th>Answer</th><th>Paper</th></tr></thead><tbody>
+  <tr><td>4 kΩ ‖ 2 µF ‖ (6 Ω + 2 H): f₀, input admittance, Q, BW</td><td>ω₀ = √(1/LC − R²/L²) = 499.99 rad/s (f₀ = 79.6 Hz). Coil branch at resonance acts as L/CR = 166.7 kΩ, so Y = 1/4000 + 1/166 700 = 2.56 × 10⁻⁴ S (Z = 3.91 kΩ). Q = ω₀C/G = 3.91; BW = G/C = 128 rad/s = 20.4 Hz</td><td>Main 22-23 Q4b</td></tr>
+  <tr><td>Z₁ = 10 + j20 ‖ Z₂ = 5 − j10, in series with 20 + jX: X for resonance</td><td>Z₁‖Z₂ = 250/(15 + j10) = 11.54 − j7.69 Ω, so X = 7.69 Ω</td><td>CT-II 24-25 Q1a</td></tr>
+  <tr><td>Series RLC, R = 10 Ω, BW = 100 Hz, f₀ = 50 Hz: L and C</td><td>L = R/(2π·BW) = 15.9 mH; C = 1/(ω₀²L) = 637 µF; ω₀ = 314.2 rad/s</td><td>CT-II 24-25 Q2b</td></tr>
+  <tr><td>Series R = 25 Ω, L = 0.04 H, C = 0.01 µF: f₀</td><td>ω₀ = 1/√(4 × 10⁻¹⁰) = 50 000 rad/s; f₀ = 7.96 kHz</td><td>Supp 24 Q1c</td></tr>
+  <tr><td>Series 0.25 Ω, 1 H, 1 F: Q and BW</td><td>ω₀ = 1 rad/s; Q = ω₀L/R = 4; BW = R/L = 0.25 rad/s</td><td>CT-II 22-23 Q1d</td></tr>
+ </tbody></table></div>
+ <p><b>Series resonance derivation</b> (Supp 2024 Q4a): Z = R + j(ωL − 1/ωC). At resonance the reactance is zero: ω₀L = 1/(ω₀C), so ω₀ = 1/√(LC) and f₀ = 1/(2π√(LC)); Z = R is minimum and I = V/R is maximum, in phase with V.</p>
+</article>
+
+</div></div></div>
+</section>
+
+<!-- ===================== UNIT I ===================== -->
+<section id="topology">
+<div class="band uhead"><div class="wrap">
+ <h2>5 · Network topology and theorems (Unit I)</h2>
+ <p>Q2 mixes a nodal or mesh numerical with graph matrices or a theorem. Graph matrices appear in almost every paper that covers this unit, and the same graph was set in two main exams. Theorem statements are guaranteed 2-markers.</p>
+ <div class="meta"><span><b>Repeats:</b> the a-b-c-d graph in Main 2022-23 and Main 2024-25; “define tree and its properties” three times; maximum power transfer statement four times</span></div>
+</div></div>
+<div class="band"><div class="wrap"><div class="col">
+
+<h3 style="margin-top:0">Short answers (Q1 material)</h3>
+<dl class="short">
+ <dt>Graph and oriented graph (Supp 2024 Q1a)</dt>
+ <dd>A graph is the network’s skeleton: each element becomes a line (branch) between nodes, with voltage sources replaced by shorts and current sources by opens. An oriented (directed) graph has an arrow on every branch giving its reference current direction.</dd>
+ <dt>Tree and its properties (Main 2024-25 Q1a, CT-I 2024-25, CT-I 2023-24)</dt>
+ <dd>A tree is a connected subgraph that contains all n nodes and has no closed path. Properties: (1) it has n − 1 branches, called twigs; (2) there is exactly one path between any two nodes; (3) it contains no loop; (4) every connected graph has at least one tree; (5) a tree has at least two end nodes; (6) the remaining b − n + 1 branches are links, which form the co-tree. The number of trees = det(AAᵀ), A being the reduced incidence matrix.</dd>
+ <dt>Incidence matrix and its properties (Supp 2024 Q2b)</dt>
+ <dd>A<sub>a</sub> (n × b): a<sub>ij</sub> = +1 if branch j leaves node i, −1 if it enters, 0 otherwise. Properties: each column has exactly one +1 and one −1, so columns add to zero; the rows are dependent and the rank is n − 1; deleting a reference row gives the reduced matrix A; KCL is A I<sub>b</sub> = 0; the number of non-zero entries in a row equals the number of branches at that node.</dd>
+ <dt>Tie-set vs cut-set (CT-I 2022-23 Q1b)</dt>
+ <dd>Tie-set (fundamental loop): one link plus the unique tree path joining its ends; one per link, so the matrix B is l × b; loop direction follows the link; gives KVL (B V<sub>b</sub> = 0) and loop equations, best when links are few. Cut-set: a minimal set of branches whose removal splits the graph in two; one fundamental cut-set per twig, so Q is (n−1) × b; direction follows the twig; gives KCL (Q I<sub>b</sub> = 0) and node-pair equations, best when twigs are few.</dd>
+ <dt>Superposition theorem and when it fails (CT-I 2025-26, CT-I 2023-24)</dt>
+ <dd>In a linear bilateral network with several independent sources, any current or voltage is the algebraic sum of the responses to each source acting alone, the others replaced by their internal impedances (voltage sources shorted, current sources opened). Dependent sources stay in. It does not hold for power (power is not linear in current), nor for networks with non-linear elements.</dd>
+ <dt>Thevenin and Norton</dt>
+ <dd>Any linear bilateral two-terminal network is equivalent to V<sub>th</sub> (open-circuit voltage) in series with Z<sub>th</sub> (impedance seen at the terminals with independent sources deactivated), or to I<sub>N</sub> = short-circuit current in parallel with Z<sub>th</sub>. Z<sub>th</sub> = V<sub>oc</sub>/I<sub>sc</sub>.</dd>
+ <dt>Maximum power transfer theorem and limitations (Main 2022-23 Q1a, Supp 2024, CT-I 2024-25, CT-I 2025-26)</dt>
+ <dd>A load receives maximum power from a linear network when R<sub>L</sub> = R<sub>th</sub> (DC); then P<sub>max</sub> = V<sub>th</sub>²/(4R<sub>th</sub>). In AC, Z<sub>L</sub> = Z<sub>th</sub>* (complex conjugate); if only a resistive load can vary, R<sub>L</sub> = |Z<sub>th</sub>|. Limitations: efficiency at maximum power is only 50%, so it is not used in power systems; applies only to linear networks; it fixes the load, not the source; it needs the Thevenin equivalent.</dd>
+ <dt>Reciprocity theorem</dt>
+ <dd>In a linear bilateral network with a single source, the ratio of excitation to response stays the same when the positions of excitation and response are interchanged.</dd>
+ <dt>Tellegen’s theorem and its significance (CT-I 2026-27 Q1b, CT-I 2025-26 Q1c)</dt>
+ <dd>For any lumped network whose branch voltages satisfy KVL and branch currents satisfy KCL (same reference directions), Σ v<sub>k</sub> i<sub>k</sub> = 0 over all branches. Proof: v<sub>b</sub> = Aᵀv<sub>n</sub>, so v<sub>b</sub>ᵀi<sub>b</sub> = v<sub>n</sub>ᵀ(A i<sub>b</sub>) = 0. Significance: it is conservation of energy (power delivered by sources = power absorbed); it depends only on topology, so it holds for linear or non-linear, active or passive, time-varying or not; it holds even with voltages of one network and currents of another network of the same graph; it is used to prove reciprocity and in sensitivity analysis.</dd>
+</dl>
+
+<h3>Solved questions</h3>
+
+<article class="q" id="i1">
+ <h4><span class="qn">I-1</span>Incidence, tie-set and cut-set matrices of the a-b-c-d graph (plus loop impedance matrix)</h4>
+ <p class="src">Main 2022-23 Q2b · Main 2024-25 Q2b <span class="rep">same graph twice</span></p>
+ <figure class="sch"><div class="scroll"><svg viewBox="0 0 460 290" width="460" height="290" role="img" aria-label="Oriented graph with nodes a, b, c, d and branches 1 to 6"><defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1L9 5L1 9z" class="ah"/></marker></defs><path d="M230 250L150.0 185.0L70 120" class="w g" marker-mid="url(#ar)"/><text x="160.1" y="177.6" text-anchor="middle">1</text><path d="M230 120L150.0 120.0L70 120" class="w g" marker-mid="url(#ar)"/><text x="150.0" y="109.0" text-anchor="middle">2</text><path d="M230 250L230.0 185.0L230 120" class="w g" marker-mid="url(#ar)"/><text x="246.0" y="190.0" text-anchor="middle">3</text><path d="M390 120L310.0 120.0L230 120" class="w g" marker-mid="url(#ar)"/><text x="310.0" y="109.0" text-anchor="middle">4</text><path d="M230 250L310.0 185.0L390 120" class="w g" marker-mid="url(#ar)"/><text x="320.1" y="202.4" text-anchor="middle">5</text><path d="M70 120Q230 -10 390 120" class="w g" marker-mid="url(#ar)"/><path d="M222 49 L236 55 L222 61" class="w g"/><text x="230.0" y="42.0" text-anchor="middle">6</text><circle cx="70" cy="120" r="6" class="nd"/><text x="52.0" y="125.0" text-anchor="middle">a</text><circle cx="230" cy="120" r="6" class="nd"/><text x="230.0" y="106.0" text-anchor="middle">b</text><circle cx="390" cy="120" r="6" class="nd"/><text x="408.0" y="125.0" text-anchor="middle">c</text><circle cx="230" cy="250" r="6" class="nd"/><text x="230.0" y="276.0" text-anchor="middle">d</text></svg></div><figcaption>Graph as printed in both papers. Tree used below: twigs 1, 3, 5 (all from d); links 2, 4, 6.</figcaption></figure>
+ <p>Branch directions as printed: 1: d→a, 2: b→a, 3: d→b, 4: c→b, 5: d→c, 6: a→c. n = 4, b = 6: three twigs, three links.</p>
+ <p><b>Complete incidence matrix</b> (rows a, b, c, d; columns 1–6):</p>
+ \[A_a=\begin{bmatrix}-1&-1&0&0&0&1\\0&1&-1&-1&0&0\\0&0&0&1&-1&-1\\1&0&1&0&1&0\end{bmatrix}\]
+ <p><b>Tie-set matrix</b> (tree 1, 3, 5; one loop per link, in the link’s direction). Link 2: b→a, a→d (against 1), d→b (along 3). Link 4: c→b, b→d (against 3), d→c (along 5). Link 6: a→c, c→d (against 5), d→a (along 1). Rows are links 2, 4, 6; columns are branches 1–6.</p>
+ \[B=\begin{bmatrix}-1&1&1&0&0&0\\0&0&-1&1&1&0\\1&0&0&0&-1&1\end{bmatrix}\]
+ <p><b>Cut-set matrix</b> (one per twig, in the twig’s direction). Because all twigs meet at d, each cut-set isolates one node: twig 1 cuts {1, 2, 6} around a; twig 3 cuts {2, 3, 4} around b; twig 5 cuts {4, 5, 6} around c. Rows are twigs 1, 3, 5.</p>
+ \[Q=\begin{bmatrix}1&1&0&0&0&-1\\0&-1&1&1&0&0\\0&0&0&-1&1&1\end{bmatrix}\]
+ <p>Check: every row of B is orthogonal to every row of Q (BQᵀ = 0) ✓.</p>
+ <p><b>Loop impedance matrix</b> (“impedance matrix” in Main 2024-25), with branch impedances Z₁…Z₆: \(Z_L=BZ_bB^T\), and the cut-set admittance matrix \(Y_C=QY_bQ^T\):</p>
+ \[Z_L=\begin{bmatrix}Z_1+Z_2+Z_3&-Z_3&-Z_1\\-Z_3&Z_3+Z_4+Z_5&-Z_5\\-Z_1&-Z_5&Z_1+Z_5+Z_6\end{bmatrix},\qquad Y_C=\begin{bmatrix}Y_1+Y_2+Y_6&-Y_2&-Y_6\\-Y_2&Y_2+Y_3+Y_4&-Y_4\\-Y_6&-Y_4&Y_4+Y_5+Y_6\end{bmatrix}\]
+ <div class="ans">Loop equations: Z<sub>L</sub> I<sub>L</sub> = B(V<sub>s</sub> − Z<sub>b</sub>I<sub>s</sub>). Cut-set equations: Y<sub>C</sub> V<sub>t</sub> = Q(I<sub>s</sub> − Y<sub>b</sub>V<sub>s</sub>). Any other tree is equally correct if stated.</div>
+ <p class="note">Recipe for any graph: (1) number nodes and branches; (2) A<sub>a</sub>: +1 leaving, −1 entering; (3) choose a tree, list links; (4) B: walk each link’s loop in the link’s direction, +1 along, −1 against; (5) Q: for each twig, cut it and the links that cross the same boundary, +1 in the twig’s direction; (6) check BQᵀ = 0. For “draw the graph from a given incidence matrix”: each column has one +1 (from-node) and one −1 (to-node); a column with a single entry ends on the deleted reference node.</p>
+</article>
+
+<article class="q" id="i2">
+ <h4><span class="qn">I-2</span>Draw all possible trees: 4 nodes, 6 branches (A–D 1, D–B 2, A–B 3, A–C 4, D–C 5, B–C 6)</h4>
+ <p class="src">CT-I 2026-27 Q1a</p>
+ <p>A tree needs 3 of the 6 branches with no loop. There are C(6,3) = 20 sets of three; remove the four triangles {1,2,3}, {1,4,5}, {2,5,6}, {3,4,6}.</p>
+ <div class="ans">16 trees: {1,2,4} {1,2,5} {1,2,6} {1,3,4} {1,3,5} {1,3,6} {1,4,6} {1,5,6} {2,3,4} {2,3,5} {2,3,6} {2,4,5} {2,4,6} {3,4,5} {3,5,6} {4,5,6}. (Check: a complete 4-node graph has 4² = 16 trees.)</div>
+</article>
+
+<article class="q" id="i3">
+ <h4><span class="qn">I-3</span>Maximum power transfer: 24 V, 6 Ω series, 12 Ω shunt, 4 Ω series, load R</h4>
+ <p class="src">CT-I 2026-27 Q2a</p>
+ <p>V<sub>th</sub> = 24 × 12/(6 + 12) = 16 V. R<sub>th</sub> = 4 + (6 ‖ 12) = 4 + 4 = 8 Ω.</p>
+ <div class="ans">R = 8 Ω; P<sub>max</sub> = 16²/(4 × 8) = 8 W.</div>
+</article>
+
+<article class="q" id="i4">
+ <h4><span class="qn">I-4</span>Nodal analysis with a dependent source: V₁ and V₂</h4>
+ <p class="src">Main 2025-26 Q2a</p>
+ <p>5 V source through 2 Ω to node V₁; 1 Ω from V₁ to ground; 3 Ω from V₁ to V₂; at V₂ a dependent current source of V₁ amperes flowing down, and 2 Ω to ground.</p>
+ \[\text{Node }V_1:\ \frac{V_1-5}{2}+\frac{V_1}{1}+\frac{V_1-V_2}{3}=0\ \Rightarrow\ 11V_1-2V_2=15\]
+ \[\text{Node }V_2:\ \frac{V_2-V_1}{3}+V_1+\frac{V_2}{2}=0\ \Rightarrow\ 4V_1+5V_2=0\]
+ <div class="ans">V₁ = 25/21 = 1.190 V; V₂ = −20/21 = −0.952 V.</div>
+</article>
+
+<article class="q" id="i5">
+ <h4><span class="qn">I-5</span>Branch voltages from KCL (node) equations: 5 Ω, 3 Ω + 12 V, 6 Ω, 4 Ω + 24 V, 4 Ω</h4>
+ <p class="src">Main 2025-26 Q2b; same style in CT-I 2024-25 Q2b</p>
+ <p>Take the bottom line as reference, node A at the top of the 5 Ω and 3 Ω + 12 V branches, node B at the top of the 4 Ω + 24 V and right-hand 4 Ω branches, with 6 Ω between A and B.</p>
+ \[\frac{V_A}{5}+\frac{V_A-12}{3}+\frac{V_A-V_B}{6}=0\Rightarrow 21V_A-5V_B=120;\qquad \frac{V_B-V_A}{6}+\frac{V_B-24}{4}+\frac{V_B}{4}=0\Rightarrow -V_A+4V_B=36\]
+ <div class="ans">V<sub>A</sub> = 660/79 = 8.354 V, V<sub>B</sub> = 876/79 = 11.089 V. Branch voltages: 5 Ω: 8.354 V; 3 Ω: −3.646 V (1.215 A flows up into A); 6 Ω: −2.734 V; 4 Ω in the 24 V branch: −12.911 V; right 4 Ω: 11.089 V.</div>
+ <p class="note">For the matrix form the examiner wants: draw the oriented graph, write A, then A Y<sub>b</sub> Aᵀ V<sub>n</sub> = A(I<sub>s</sub> − Y<sub>b</sub>V<sub>s</sub>), which reduces to exactly these two equations, and V<sub>b</sub> = Aᵀ V<sub>n</sub>.</p>
+</article>
+
+<article class="q" id="i6">
+ <h4><span class="qn">I-6</span>Other Unit I numericals from your papers</h4>
+ <div class="scroll"><table class="t"><thead><tr><th>Asked</th><th>Working</th><th>Answer</th><th>Paper</th></tr></thead><tbody>
+  <tr><td>Find V<sub>a</sub> (60 V, 20 Ω, 10 Ω, 100 Ω, 5 Ω + 10 V, 3 A)</td><td>Nodes X (after 20 Ω) and Y (after 10 Ω): 7V<sub>X</sub> − 2V<sub>Y</sub> = 100; −10V<sub>X</sub> + 11V<sub>Y</sub> = −240</td><td>V<sub>X</sub> = 10.88 V, V<sub>Y</sub> = −11.93 V, V<sub>a</sub> = 60 − V<sub>X</sub> = 49.12 V</td><td>Main 24-25 Q2a</td></tr>
+  <tr><td>Current I (10 V, 2 Ω, 5 Ω return, 4 Ω, 2 Ω + 3 Ω)</td><td>R<sub>total</sub> = 2 + 5 + 4‖5 = 83/9 Ω; I<sub>total</sub> = 90/83 A; divide 4/(4+5)</td><td>I = 40/83 = 0.482 A</td><td>Main 25-26 Q1a</td></tr>
+  <tr><td>Verify Tellegen (80 V, 10 Ω, 30 Ω, 4 Ω, 50 Ω, 10 A)</td><td>V<sub>A</sub> = −8.29 V, V<sub>B</sub> = −44.72 V; branch powers absorbed: −706.3 (80 V), 779.6, 2.3, 331.7, 40.0, −447.2 (10 A)</td><td>Σ = 0 ✓</td><td>Main 22-23 Q2a</td></tr>
+  <tr><td>Superposition: current in 3 Ω (10 V, 10 Ω, 3 Ω, 10 Ω, 5 A)</td><td>10 V alone: 10/13 = 0.769 A; 5 A alone: 5 × 10/13 = 3.846 A</td><td>4.615 A; P<sub>3Ω</sub> = 63.9 W (not 1.78 + 44.4: superposition fails for power)</td><td>CT-I 25-26 Q2b</td></tr>
+ </tbody></table></div>
+</article>
+
+</div></div></div>
+</section>
+
+<!-- ===================== FORMULA SHEET ===================== -->
+<section class="band" id="formulas" style="background:var(--tint);border-top:3px solid var(--blue)"><div class="wrap">
+ <h2>Formula sheet for the last hour</h2>
+ <p class="note" style="margin-top:8px">Everything you need to reproduce the solved answers above.</p>
+ <div class="sheet" style="margin-top:16px">
+  <section><h4>Synthesis</h4>
+   <p>Hurwitz: Routh first column all &gt; 0, or m/n quotients all &gt; 0.</p>
+   <p>LC: poles/zeros alternate on jω; pole or zero at 0 and ∞.</p>
+   <p>RC Z: pole nearest origin. RL Z: zero nearest origin.</p>
+   <p>Foster I: expand Z. Foster II: expand Y. (RL: Z/s; RC Foster II: Y/s.)</p>
+   <p>Cauer I: descending powers. Cauer II: ascending powers.</p>
+   <p>\(\frac{2ks}{s^2+\omega^2}\) in Z: C = 1/2k, L = 2k/ω² (tank). In Y: L = 1/2k, C = 2k/ω² (series).</p>
+   <p>\(\frac{k}{s+\sigma}\) in RC Z: C = 1/k, R = k/σ.</p>
+  </section>
+  <section><h4>Two-port</h4>
+   <p>ABCD: V₁ = AV₂ − BI₂, I₁ = CV₂ − DI₂.</p>
+   <p>Reciprocal: Z₁₂ = Z₂₁, Y₁₂ = Y₂₁, h₁₂ = −h₂₁, AD − BC = 1.</p>
+   <p>Symmetric: Z₁₁ = Z₂₂, Y₁₁ = Y₂₂, Δh = 1, A = D.</p>
+   <p>Z from ABCD: A/C, Δ/C, 1/C, D/C. h from ABCD: B/D, Δ/D, −1/D, C/D.</p>
+   <p>T from Z: Z₁₁−Z₁₂, Z₂₂−Z₁₂, Z₁₂. π from Y: Y₁₁+Y₁₂, Y₂₂+Y₁₂, −Y₁₂.</p>
+   <p>Series: Z add. Parallel: Y add. Cascade: ABCD multiply. Series–parallel: h add.</p>
+  </section>
+  <section><h4>Filters &amp; attenuators</h4>
+   <p>LPF: L = R₀/πf<sub>c</sub>, C = 1/πf<sub>c</sub>R₀. HPF: C = 1/4πf<sub>c</sub>R₀, L = R₀/4πf<sub>c</sub>.</p>
+   <p>α = 2 cosh⁻¹(f/f<sub>c</sub>) (LPF stop band); β = 2 sin⁻¹(f/f<sub>c</sub>) (pass band).</p>
+   <p>Z₀T = √(Z₁²/4 + Z₁Z₂); Z₀ = √(Z<sub>oc</sub>Z<sub>sc</sub>); cosh γ = 1 + Z₁/2Z₂.</p>
+   <p>m: LPF √(1 − (f<sub>c</sub>/f∞)²); HPF √(1 − (f∞/f<sub>c</sub>)²).</p>
+   <p>N = 10^(dB/20); 1 Np = 8.686 dB.</p>
+   <p>T: R₀(N−1)/(N+1), 2R₀N/(N²−1). π: R₀(N²−1)/2N, R₀(N+1)/(N−1). Lattice: R₀(N−1)/(N+1), R₀(N+1)/(N−1).</p>
+  </section>
+  <section><h4>Transients &amp; resonance</h4>
+   <p>τ = L/R or RC (Thevenin R). x(t) = x(∞) + [x(0⁺) − x(∞)]e^(−t/τ).</p>
+   <p>i<sub>L</sub> and v<sub>C</sub> don’t jump. DC steady state: L short, C open.</p>
+   <p>Sine on RL: i = (V<sub>m</sub>/|Z|)[sin(ωt+θ−φ) − sin(θ−φ)e^(−Rt/L)].</p>
+   <p>f₀ = 1/2π√LC; Q = ω₀L/R; BW = R/2πL = f₀/Q; f₀ = √(f₁f₂).</p>
+   <p>Tank: ω₀ = √(1/LC − R²/L²), Z<sub>d</sub> = L/CR.</p>
+   <p>PF = cos φ = R/|Z|; S = VI, P = VI cos φ, Q = VI sin φ.</p>
+  </section>
+  <section><h4>Topology &amp; theorems</h4>
+   <p>Twigs n − 1; links b − n + 1; trees = det(AAᵀ).</p>
+   <p>A I<sub>b</sub> = 0; B V<sub>b</sub> = 0; Q I<sub>b</sub> = 0; BQᵀ = 0.</p>
+   <p>Z<sub>L</sub> = BZ<sub>b</sub>Bᵀ; Y<sub>C</sub> = QY<sub>b</sub>Qᵀ; Y<sub>n</sub> = AY<sub>b</sub>Aᵀ.</p>
+   <p>MPT: R<sub>L</sub> = R<sub>th</sub>, P = V<sub>th</sub>²/4R<sub>th</sub>; AC: Z<sub>L</sub> = Z<sub>th</sub>*.</p>
+   <p>Tellegen: Σ v<sub>k</sub>i<sub>k</sub> = 0.</p>
+  </section>
+ </div>
+</div></section>
+
+<!-- ===================== EXAM ===================== -->
+<section class="band" id="exam"><div class="wrap"><div class="col">
+ <h2>In the exam hall</h2>
+ <ol style="margin-top:16px">
+  <li><b>Q1 first, about 25 minutes.</b> Six short answers; write a definition plus one formula or diagram each. Don’t leave any blank: even a correct formula earns a mark.</li>
+  <li><b>Choose your four long questions in the first five minutes.</b> Suggested order of preference: Q6 (synthesis), Q5 (filters), Q3 (two-port), then whichever of Q4, Q7, Q2 looks most like a problem above. Allow about 35 minutes each.</li>
+  <li><b>Start every long answer with the definition or formula</b> you are about to use. Examiners give method marks even if the arithmetic slips.</li>
+  <li><b>Draw the final circuit with every value labelled</b> for every synthesis, filter and attenuator answer, and box the final answer with its unit.</li>
+  <li><b>Check what you can:</b> Z(0) and Z(∞) for a synthesised network; AD − BC = 1 for a passive two-port; that the resonant arm of an m-derived filter resonates at f∞.</li>
+  <li><b>If a figure is unclear or a value is missing</b>, the paper allows you to assume it: write “assuming …” and carry on.</li>
+  <li><b>Keep 10–15 minutes</b> at the end to fill any gaps with formulas and diagrams.</li>
+ </ol>
+ <footer style="margin-top:28px;border-top:1px solid var(--rule);padding-top:14px">Every numerical answer on this page was re-checked by computer (Routh arrays, partial fractions, continued fractions, matrix products, filter values). Circuit values were read from photos of the papers; where a figure was unclear the solution says which reading it used.</footer>
+</div></div></section>
+
+<script>
+{
+const cols=[["2022-23","I"],["2022-23","II"],["2022-23","M"],["2023-24","I"],["2023-24","II"],["2023-24","S"],["2024-25","I"],["2024-25","II"],["2024-25","M"],["2025-26","I"],["2025-26","II"],["2025-26","M"],["2026-27","I"],["2026-27","II"]];
+const rows=[
+ ["Synthesis (Unit V)"],
+ ["Hurwitz test",[2,3,5,6,8,11,12,14],[14]],
+ ["Foster forms",[2,3,5,8,9,11,12,14],[14]],
+ ["Cauer forms",[2,5,6,8,9,11,12,14],[12,14]],
+ ["Realise Ks/(s²+a)",[2,5,8,9],[5,9]],
+ ["PR, LC, RC, RL properties",[2,3,5,6,11,14],[14]],
+ ["Two-port (Unit II)"],
+ ["Find Z/Y/h/g/ABCD of a circuit",[1,3,4,6,7,9,10,12,13],[]],
+ ["Parameter conversions",[1,3,4,6,7,9,10,13],[]],
+ ["Symmetry &amp; reciprocity",[1,3,4,7,12,13],[7,12]],
+ ["T / π from parameters",[1,4,7,9,12],[]],
+ ["Brune’s test",[3,7,10],[7,10]],
+ ["Filters &amp; attenuators (Unit IV)"],
+ ["Attenuators",[2,3,5,8,9,11,12,14],[14]],
+ ["Constant-k filter design",[2,3,6,9,11,12,14],[]],
+ ["m-derived filters",[5,8,12,14],[14]],
+ ["Z₀, image Z, neper, equalizer",[5,6,9,11,12],[]],
+ ["Transients &amp; resonance (Unit III)"],
+ ["DC switching transients",[1,2,3,4,8,9,10,13,14],[]],
+ ["Sine switching transients",[5,12,14],[14]],
+ ["Q-factor, PF, bandwidth",[2,3,5,6,9,11,12,14],[14]],
+ ["Series resonance numericals",[2,6,8,9,11,14],[14]],
+ ["Parallel resonance",[3,11,12],[]],
+ ["Topology &amp; theorems (Unit I)"],
+ ["Incidence / tie-set / cut-set",[1,3,4,6,7,9,10,12,13],[9]],
+ ["Tree &amp; graph basics",[4,6,7,9,13],[7,9]],
+ ["Max power transfer",[3,6,7,10,13],[6,7,10]],
+ ["Tellegen’s theorem",[3,10,13],[]],
+ ["Superposition, Thevenin",[4,10],[]],
+ ["Nodal / mesh numericals",[1,7,9,10,12],[]]
+];
+const t=document.getElementById('heat');
+const years=[];cols.forEach(c=>{const l=years[years.length-1];if(l&&l[0]===c[0])l[1]++;else years.push([c[0],1])});
+let h='<thead><tr><th></th>'+years.map(y=>`<th class="yr" colspan="${y[1]}"><span class="yl">20</span>${y[0].slice(2)}</th>`).join('')+'<th></th></tr>';
+h+='<tr><th></th>'+cols.map(c=>`<th class="${c[1]==='M'||c[1]==='S'?'m':''}">${c[1]}</th>`).join('')+'<th></th></tr></thead><tbody>';
+h+=rows.map(r=>{
+ if(r.length===1)return `<tr><td class="lb u" colspan="${cols.length+2}">${r[0]}</td></tr>`;
+ const on=new Set(r[1]),rep=new Set(r[2]);
+ const cells=cols.map((c,i)=>{const k=i+1;let cl='c';if(on.has(k))cl+=' on';if(rep.has(k))cl+=' rep';return `<td class="${cl}" title="${c[0]} ${c[1]}${on.has(k)?': asked':''}${rep.has(k)?', repeated':''}"></td>`}).join('');
+ return `<tr><td class="lb">${r[0]}</td>${cells}<td class="n">${r[1].length}</td></tr>`;
+}).join('');
+t.innerHTML=h+'</tbody>';
+}
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+</body>
+</html>
